@@ -1,0 +1,10 @@
+# hesham-gamal.com
+User-agent: *
+Allow: /
+Disallow: /.backup/
+Disallow: /.claude/
+Disallow: /tools/
+Disallow: /_upload/
+Disallow: /404.html
+
+Sitemap: https://hesham-gamal.com/sitemap.xml

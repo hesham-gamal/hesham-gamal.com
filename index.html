@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <script>
+    // Enable JS-driven reveal states; fall back to fully visible content if site.js never initialises.
+    document.documentElement.classList.add('js');
+    setTimeout(function () { if (!window.__siteReady) document.documentElement.classList.remove('js'); }, 3000);
+    // Theme: light by default; a visitor's own choice is remembered. Set before first paint to avoid a flash.
+    (function () {
+      var t = 'light';
+      try { t = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+
+  <!-- ============ Primary SEO ============ -->
+  <title>Hesham Gamal | Senior Software Engineer (Angular &amp; React)</title>
+  <meta name="description" content="Senior Software Engineer with 10+ years building Angular, React and Node.js apps for Saudi government and banking, plus AI-powered products." />
+  <meta name="author" content="Hesham Gamal" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="canonical" href="https://hesham-gamal.com/" />
+  <link rel="alternate" hreflang="en" href="https://hesham-gamal.com/" />
+  <link rel="alternate" hreflang="x-default" href="https://hesham-gamal.com/" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <!-- Profile ownership (identity links) -->
+  <link rel="me" href="https://www.linkedin.com/in/hesham-gamal-883905427/" />
+  <link rel="me" href="https://github.com/hesham-gamal" />
+
+  <!-- Search engine verification: paste the content values you get from each console, then upload -->
+  <meta name="google-site-verification" content="Y8Jfwv6YLujQcPbra40GBQ8Im-e3FZMC72s1NkrvOBE" />
+  <!-- <meta name="msvalidate.01" content="PASTE-BING-WEBMASTER-CODE" /> -->
+
+  <!-- ============ Google Analytics 4 ============
+       Measurement ID for hesham-gamal.com. Replace it here if the GA4 property ever changes. -->
+  <script>
+    window.GA_MEASUREMENT_ID = 'G-4MBSQQMJ3B';
+    (function (id) {
+      if (!/^G-[A-Z0-9]{6,}$/.test(id) || id === 'G-XXXXXXXXXX') return;
+      // only count real visits on the live site (not local previews)
+      if (!/(^|\.)hesham-gamal\.com$/.test(location.hostname)) return;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', id, { anonymize_ip: true });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+      document.head.appendChild(s);
+    })(window.GA_MEASUREMENT_ID);
+  </script>
+
+  <!-- ============ Open Graph / LinkedIn / WhatsApp ============ -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="Hesham Gamal" />
+  <meta property="og:url" content="https://hesham-gamal.com/" />
+  <meta property="og:title" content="Hesham Gamal | Senior Software Engineer (Angular &amp; React)" />
+  <meta property="og:description" content="10+ years building Angular, React and Node.js applications for Saudi government, banking and higher education — plus AI-powered products." />
+  <meta property="og:image" content="https://hesham-gamal.com/assets/images/og-image.jpg" />
+  <meta property="og:image:secure_url" content="https://hesham-gamal.com/assets/images/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Hesham Gamal — Senior Software Engineer, Angular, React and Node.js" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="profile:first_name" content="Hesham" />
+  <meta property="profile:last_name" content="Gamal" />
+  <meta property="profile:gender" content="male" />
+
+  <!-- ============ X / Twitter ============ -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Hesham Gamal | Senior Software Engineer (Angular &amp; React)" />
+  <meta name="twitter:description" content="10+ years building Angular, React and Node.js applications for government, banking and AI products." />
+  <meta name="twitter:image" content="https://hesham-gamal.com/assets/images/og-image.jpg" />
+  <meta name="twitter:image:alt" content="Hesham Gamal — Senior Software Engineer" />
+
+  <!-- ============ Structured data (Schema.org) ============ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://hesham-gamal.com/#person",
+        "name": "Hesham Gamal",
+        "alternateName": ["Hesham Gamal Mohamed", "هشام جمال"],
+        "givenName": "Hesham",
+        "familyName": "Gamal",
+        "jobTitle": "Senior Software Engineer",
+        "description": "Senior Software Engineer with 10+ years building enterprise web applications with Angular, React.js, TypeScript and Node.js for Saudi government, banking and higher-education clients, plus AI-powered products.",
+        "url": "https://hesham-gamal.com/",
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://hesham-gamal.com/assets/images/hesham-gamal.jpg",
+          "width": 800,
+          "height": 1000,
+          "caption": "Hesham Gamal, Senior Software Engineer"
+        },
+        "email": "mailto:hesham.gamal23192@gmail.com",
+        "telephone": "+201090353855",
+        "worksFor": { "@type": "Organization", "name": "Patexs", "url": "https://patexs.com/" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG" },
+        "nationality": { "@type": "Country", "name": "Egypt" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Menoufia University" },
+        "hasCredential": { "@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "Bachelor of Computer Science – Information Systems" },
+        "knowsLanguage": [
+          { "@type": "Language", "name": "Arabic", "alternateName": "ar" },
+          { "@type": "Language", "name": "English", "alternateName": "en" }
+        ],
+        "hasOccupation": {
+          "@type": "Occupation",
+          "name": "Senior Software Engineer",
+          "occupationLocation": [{ "@type": "Country", "name": "Saudi Arabia" }, { "@type": "Country", "name": "Egypt" }],
+          "skills": "Angular, React.js, Node.js, TypeScript, JavaScript, RxJS, SPA architecture, state management, REST APIs, SSO, accessibility (WCAG), bilingual RTL/LTR interfaces, AI chat interfaces, RAG front ends"
+        },
+        "knowsAbout": ["Angular", "React", "Node.js", "TypeScript", "JavaScript", "RxJS", "Frontend architecture", "SPA architecture", "State management", "REST API integration", "Performance optimization", "Accessibility (WCAG)", "Bilingual RTL/LTR interfaces", "AI chat interfaces", "Retrieval-Augmented Generation (RAG)", "HTML5", "CSS3", "SASS"],
+        "sameAs": [
+          "https://www.linkedin.com/in/hesham-gamal-883905427/",
+          "https://github.com/hesham-gamal",
+          "https://www.facebook.com/HeshamGamalHS"
+        ]
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://hesham-gamal.com/#profile",
+        "url": "https://hesham-gamal.com/",
+        "name": "Hesham Gamal | Senior Software Engineer (Angular & React)",
+        "inLanguage": "en",
+        "dateModified": "2026-12-01",
+        "isPartOf": { "@id": "https://hesham-gamal.com/#website" },
+        "primaryImageOfPage": { "@id": "https://hesham-gamal.com/#portrait" },
+        "mainEntity": { "@id": "https://hesham-gamal.com/#person" },
+        "hasPart": { "@id": "https://hesham-gamal.com/#case-studies" }
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://hesham-gamal.com/#portrait",
+        "url": "https://hesham-gamal.com/assets/images/hesham-gamal.jpg",
+        "width": 800,
+        "height": 1000
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://hesham-gamal.com/#website",
+        "url": "https://hesham-gamal.com/",
+        "name": "Hesham Gamal",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://hesham-gamal.com/#person" }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://hesham-gamal.com/#case-studies",
+        "name": "Featured case studies",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "item": { "@type": "CreativeWork", "name": "Riyadh Economic Forum — AI-powered Intelligent Archive Assistant", "url": "https://hesham-gamal.com/#case-ref", "about": "AI chat assistant with retrieval-augmented generation (RAG), built with React.js and Node.js", "creator": { "@id": "https://hesham-gamal.com/#person" } } },
+          { "@type": "ListItem", "position": 2, "item": { "@type": "CreativeWork", "name": "Social Development Bank — national e-services", "url": "https://hesham-gamal.com/#case-sdb", "creator": { "@id": "https://hesham-gamal.com/#person" } } },
+          { "@type": "ListItem", "position": 3, "item": { "@type": "CreativeWork", "name": "Riyad Bank — digital financing journeys", "url": "https://hesham-gamal.com/#case-riyad", "creator": { "@id": "https://hesham-gamal.com/#person" } } },
+          { "@type": "ListItem", "position": 4, "item": { "@type": "CreativeWork", "name": "ZATCA — internal HR services", "url": "https://hesham-gamal.com/#case-zatca", "creator": { "@id": "https://hesham-gamal.com/#person" } } },
+          { "@type": "ListItem", "position": 5, "item": { "@type": "CreativeWork", "name": "HRSD — Masar platform services", "url": "https://hesham-gamal.com/#case-hrsd", "creator": { "@id": "https://hesham-gamal.com/#person" } } },
+          { "@type": "ListItem", "position": 6, "item": { "@type": "CreativeWork", "name": "Imam Mohammad Ibn Saud Islamic University — unified services portal", "url": "https://hesham-gamal.com/#case-imsiu", "creator": { "@id": "https://hesham-gamal.com/#person" } } }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- ============ Icons ============ -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="180x180" href="assets/images/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicon.png" />
+
+  <!-- ============ Performance hints ============ -->
+  <link rel="preload" as="image" href="assets/images/hesham-gamal.jpg?v=8" fetchpriority="high" />
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+
+  <!-- ============ Fonts ============ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@500;600;700;800&display=swap" />
+
+  <link rel="stylesheet" href="assets/css/site.css?v=9" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ SVG sprite (icons + abstract project visuals) ============ -->
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="g-accent" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#2563eb" />
+        <stop offset="1" stop-color="#4f46e5" />
+      </linearGradient>
+      <linearGradient id="g-mint" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#0ea5e9" />
+        <stop offset="1" stop-color="#2563eb" />
+      </linearGradient>
+      <linearGradient id="g-fade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff" />
+        <stop offset="1" stop-color="#f1f5fb" />
+      </linearGradient>
+      <linearGradient id="hg-bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#2563eb" />
+        <stop offset="1" stop-color="#0b1f4d" />
+      </linearGradient>
+    </defs>
+
+    <!-- HG monogram (brand logo) -->
+    <symbol id="logo-hg" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="16" fill="url(#hg-bg)"/>
+      <g fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 19v26M24 19v26M12 32h12"/>
+        <path d="M49.81 24.6A11.5 11.5 0 1 0 52.5 32H42.5"/>
+      </g>
+      <circle cx="52.5" cy="18.5" r="2.5" fill="#38bdf8"/>
+    </symbol>
+    <symbol id="logo-hg-strokes" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 19v26M24 19v26M12 32h12"/>
+        <path d="M49.81 24.6A11.5 11.5 0 1 0 52.5 32H42.5"/>
+      </g>
+      <circle cx="52.5" cy="18.5" r="2.5" fill="#38bdf8"/>
+    </symbol>
+    <symbol id="i-react" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></g><circle cx="12" cy="12" r="1.9" fill="currentColor"/></symbol>
+
+    <symbol id="i-node" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7.4v9.2L12 21.5l-8.5-4.9V7.4L12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.2 14.6c.3.9 1.1 1.4 2.4 1.4 1.4 0 2.2-.6 2.2-1.5 0-2.2-4.5-1-4.5-3.4 0-.9.8-1.6 2.1-1.6 1.1 0 1.9.4 2.2 1.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-ai" viewBox="0 0 24 24"><path d="M11 3.5c.5 3.9 2.1 5.6 6 6.1-3.9.5-5.5 2.2-6 6.1-.5-3.9-2.1-5.6-6-6.1 3.9-.5 5.5-2.2 6-6.1Z" fill="currentColor"/><path d="M18.5 14c.25 1.9 1 2.7 2.9 2.95-1.9.25-2.65 1.05-2.9 2.95-.25-1.9-1-2.7-2.9-2.95 1.9-.25 2.65-1.05 2.9-2.95Z" fill="currentColor" opacity=".7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.75h4V21H3V9.75Zm7 0h3.83v1.54h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.02c0-1.2-.02-2.74-1.67-2.74-1.67 0-1.93 1.3-1.93 2.65V21h-4V9.75Z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.13-1.35A9.92 9.92 0 1 0 12.04 2Zm0 18.1c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.04.8.81-2.97-.2-.31a8.2 8.2 0 1 1 6.98 3.82Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.17.25-.64.8-.78.96-.14.17-.29.19-.53.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3c-.23.25-.86.84-.86 2.05s.88 2.38 1 2.54c.13.17 1.73 2.64 4.2 3.7.58.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.46-.6 1.66-1.17.21-.58.21-1.07.15-1.17-.06-.1-.23-.17-.47-.29Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5m0 0-6 6m6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-angular" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 3 5.2l1.4 11.9L12 22l7.6-4.9L21 5.2 12 2Zm0 2.2 5.7 12.6h-2.1l-1.15-2.85H9.55L8.4 16.8H6.3L12 4.2Zm0 4.06-1.67 4.03h3.34L12 8.26Z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m3 13 9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3.5" y="13" width="17" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7.5" cy="7.5" r="1" fill="currentColor"/><circle cx="7.5" cy="16.5" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-tools" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5a4 4 0 0 1-2-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m5 5 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+
+    <!-- Abstract project visuals: original illustrations, not screenshots -->
+    <symbol id="viz-sdb" viewBox="0 0 400 240">
+      <rect width="400" height="240" fill="#eef3fb"/>
+      <g transform="translate(46 34)">
+        <g fill="url(#g-fade)" stroke="#1e3a8a" stroke-opacity=".12">
+          <rect x="0" y="0" width="42" height="36" rx="8"/><rect x="52" y="0" width="42" height="36" rx="8"/><rect x="104" y="0" width="42" height="36" rx="8"/><rect x="156" y="0" width="42" height="36" rx="8"/><rect x="208" y="0" width="42" height="36" rx="8"/><rect x="260" y="0" width="42" height="36" rx="8"/>
+          <rect x="0" y="46" width="42" height="36" rx="8"/><rect x="104" y="46" width="42" height="36" rx="8"/><rect x="156" y="46" width="42" height="36" rx="8"/><rect x="260" y="46" width="42" height="36" rx="8"/>
+          <rect x="0" y="92" width="42" height="36" rx="8"/><rect x="52" y="92" width="42" height="36" rx="8"/><rect x="156" y="92" width="42" height="36" rx="8"/><rect x="208" y="92" width="42" height="36" rx="8"/>
+          <rect x="52" y="138" width="42" height="36" rx="8"/><rect x="104" y="138" width="42" height="36" rx="8"/><rect x="156" y="138" width="42" height="36" rx="8"/><rect x="260" y="138" width="42" height="36" rx="8"/>
+        </g>
+        <g fill="url(#g-accent)">
+          <rect x="52" y="46" width="42" height="36" rx="8"/><rect x="208" y="46" width="42" height="36" rx="8"/><rect x="104" y="92" width="42" height="36" rx="8"/><rect x="260" y="92" width="42" height="36" rx="8"/><rect x="0" y="138" width="42" height="36" rx="8"/><rect x="208" y="138" width="42" height="36" rx="8"/>
+        </g>
+        <g fill="#ffffff" opacity=".55"><rect x="62" y="60" width="22" height="4" rx="2"/><rect x="218" y="60" width="22" height="4" rx="2"/><rect x="114" y="106" width="22" height="4" rx="2"/><rect x="270" y="106" width="22" height="4" rx="2"/><rect x="10" y="152" width="22" height="4" rx="2"/><rect x="218" y="152" width="22" height="4" rx="2"/></g>
+      </g>
+    </symbol>
+
+    <symbol id="viz-riyad" viewBox="0 0 400 240">
+      <rect width="400" height="240" fill="#eef3fb"/>
+      <g stroke="#1e3a8a" stroke-opacity=".10"><path d="M40 190h320M40 150h320M40 110h320M40 70h320"/></g>
+      <g fill="url(#g-fade)" stroke="#1e3a8a" stroke-opacity=".12">
+        <rect x="62" y="140" width="26" height="50" rx="6"/><rect x="104" y="120" width="26" height="70" rx="6"/><rect x="146" y="128" width="26" height="62" rx="6"/><rect x="188" y="100" width="26" height="90" rx="6"/>
+      </g>
+      <g fill="url(#g-accent)"><rect x="230" y="84" width="26" height="106" rx="6"/><rect x="272" y="66" width="26" height="124" rx="6"/><rect x="314" y="50" width="26" height="140" rx="6"/></g>
+      <path d="M75 132 117 112l42 8 42-30 42-14 42-18 42-16" fill="none" stroke="url(#g-mint)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(52 30)"><rect width="128" height="44" rx="10" fill="#ffffff" stroke="#1e3a8a" stroke-opacity=".1"/><circle cx="22" cy="22" r="9" fill="url(#g-mint)"/><rect x="40" y="14" width="66" height="6" rx="3" fill="#334155" opacity=".5"/><rect x="40" y="26" width="44" height="5" rx="2.5" fill="#334155" opacity=".2"/></g>
+    </symbol>
+
+    <symbol id="viz-imsiu" viewBox="0 0 400 240">
+      <rect width="400" height="240" fill="#eef3fb"/>
+      <g stroke="url(#g-accent)" stroke-width="1.6" stroke-opacity=".55" fill="none">
+        <path d="M200 120 96 62M200 120 88 170M200 120 304 60M200 120 314 172M200 120 200 34M200 120 200 206"/>
+      </g>
+      <circle cx="200" cy="120" r="62" fill="none" stroke="#1e3a8a" stroke-opacity=".10"/>
+      <circle cx="200" cy="120" r="96" fill="none" stroke="#1e3a8a" stroke-opacity=".12"/>
+      <g fill="#ffffff" stroke="#1e3a8a" stroke-opacity=".12">
+        <rect x="72" y="46" width="48" height="32" rx="8"/><rect x="64" y="154" width="48" height="32" rx="8"/><rect x="280" y="44" width="48" height="32" rx="8"/><rect x="290" y="156" width="48" height="32" rx="8"/><rect x="178" y="16" width="44" height="30" rx="8"/><rect x="178" y="194" width="44" height="30" rx="8"/>
+      </g>
+      <g fill="#334155" opacity=".35"><rect x="82" y="59" width="28" height="5" rx="2.5"/><rect x="74" y="167" width="28" height="5" rx="2.5"/><rect x="290" y="57" width="28" height="5" rx="2.5"/><rect x="300" y="169" width="28" height="5" rx="2.5"/><rect x="188" y="28" width="24" height="5" rx="2.5"/><rect x="188" y="206" width="24" height="5" rx="2.5"/></g>
+      <circle cx="200" cy="120" r="30" fill="url(#g-accent)"/>
+      <circle cx="200" cy="120" r="44" fill="none" stroke="url(#g-accent)" stroke-opacity=".35"/>
+      <path d="M188 120h24M200 108v24" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="viz-zatca" viewBox="0 0 400 240">
+      <rect width="400" height="240" fill="#eef3fb"/>
+      <g fill="none" stroke="#1e3a8a" stroke-opacity=".18" stroke-width="1.6" stroke-dasharray="4 5"><path d="M110 120h36M222 120h36M110 120c18 0 18-62 36-62h0M110 120c18 0 18 62 36 62"/></g>
+      <g fill="#ffffff" stroke="#1e3a8a" stroke-opacity=".12">
+        <rect x="30" y="94" width="80" height="52" rx="10"/>
+        <rect x="146" y="34" width="76" height="46" rx="10"/><rect x="146" y="97" width="76" height="46" rx="10"/><rect x="146" y="160" width="76" height="46" rx="10"/>
+      </g>
+      <g fill="none" stroke="url(#g-accent)" stroke-width="2"><path d="M222 57c20 0 20 63 36 63M222 183c20 0 20-63 36-63"/></g>
+      <rect x="258" y="88" width="64" height="64" rx="14" fill="url(#g-accent)"/>
+      <path d="m276 120 9 9 18-18" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M322 120h40" stroke="url(#g-mint)" stroke-width="2" stroke-linecap="round"/><circle cx="366" cy="120" r="5" fill="#0ea5e9"/>
+      <g fill="#334155" opacity=".35"><rect x="44" y="110" width="40" height="6" rx="3"/><rect x="44" y="123" width="52" height="5" rx="2.5" opacity=".5"/><rect x="160" y="50" width="40" height="5" rx="2.5"/><rect x="160" y="113" width="40" height="5" rx="2.5"/><rect x="160" y="176" width="40" height="5" rx="2.5"/></g>
+    </symbol>
+
+    <symbol id="viz-hrsd" viewBox="0 0 400 240">
+      <rect width="400" height="240" fill="#eef3fb"/>
+      <g fill="none" stroke="#1e3a8a" stroke-opacity=".16" stroke-width="1.6"><path d="M200 62v26M100 88h200M100 88v28M200 88v28M300 88v28M100 150v22M70 172h60M70 172v14M130 172v14M300 150v22M270 172h60M270 172v14M330 172v14"/></g>
+      <rect x="162" y="24" width="76" height="38" rx="10" fill="url(#g-accent)"/>
+      <g fill="#ffffff" stroke="#1e3a8a" stroke-opacity=".12">
+        <rect x="66" y="116" width="68" height="34" rx="9"/><rect x="166" y="116" width="68" height="34" rx="9"/><rect x="266" y="116" width="68" height="34" rx="9"/>
+        <rect x="50" y="186" width="40" height="28" rx="7"/><rect x="110" y="186" width="40" height="28" rx="7"/><rect x="250" y="186" width="40" height="28" rx="7"/><rect x="310" y="186" width="40" height="28" rx="7"/>
+      </g>
+      <rect x="166" y="116" width="68" height="34" rx="9" fill="none" stroke="url(#g-mint)" stroke-width="2"/>
+      <g fill="#334155" opacity=".35"><rect x="80" y="130" width="40" height="5" rx="2.5"/><rect x="180" y="130" width="40" height="5" rx="2.5"/><rect x="280" y="130" width="40" height="5" rx="2.5"/></g>
+      <rect x="180" y="40" width="40" height="6" rx="3" fill="#ffffff" opacity=".6"/>
+    </symbol>
+    <symbol id="viz-ref" viewBox="0 0 400 240">
+      <rect width="400" height="240" fill="#eef3fb"/>
+      <g transform="translate(40 26)">
+        <rect width="320" height="188" rx="14" fill="#ffffff" stroke="#1e3a8a" stroke-opacity=".1"/>
+        <rect x="0" y="0" width="86" height="188" rx="14" fill="#ffffff"/>
+        <g fill="#334155" opacity=".22"><rect x="14" y="20" width="56" height="6" rx="3"/><rect x="14" y="40" width="44" height="5" rx="2.5"/><rect x="14" y="54" width="50" height="5" rx="2.5"/><rect x="14" y="68" width="38" height="5" rx="2.5"/></g>
+        <rect x="14" y="92" width="58" height="20" rx="6" fill="url(#g-accent)" opacity=".35"/>
+        <rect x="190" y="18" width="116" height="26" rx="10" fill="#ffffff"/>
+        <rect x="202" y="28" width="80" height="5" rx="2.5" fill="#334155" opacity=".45"/>
+        <rect x="100" y="56" width="176" height="70" rx="12" fill="#ffffff" stroke="url(#g-accent)" stroke-opacity=".6"/>
+        <circle cx="116" cy="72" r="7" fill="url(#g-accent)"/>
+        <g fill="#334155"><rect x="130" y="68" width="120" height="5" rx="2.5" opacity=".5"/><rect x="112" y="86" width="150" height="5" rx="2.5" opacity=".28"/><rect x="112" y="98" width="130" height="5" rx="2.5" opacity=".28"/></g>
+        <g><rect x="112" y="108" width="34" height="12" rx="6" fill="#0ea5e9" opacity=".25"/><rect x="150" y="108" width="34" height="12" rx="6" fill="#0ea5e9" opacity=".25"/><text x="129" y="117" font-family="monospace" font-size="7" fill="#0ea5e9" text-anchor="middle">[1]</text><text x="167" y="117" font-family="monospace" font-size="7" fill="#0ea5e9" text-anchor="middle">[2]</text></g>
+        <g fill="none" stroke="#1e3a8a" stroke-opacity=".14"><rect x="100" y="136" width="70" height="16" rx="8"/><rect x="176" y="136" width="82" height="16" rx="8"/></g>
+        <rect x="100" y="160" width="206" height="18" rx="9" fill="#ffffff" stroke="#1e3a8a" stroke-opacity=".1"/>
+        <circle cx="296" cy="169" r="6" fill="url(#g-mint)"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- ============ Header / navigation ============ -->
+  <header class="site-header" data-header>
+    <div class="container nav-bar">
+      <a href="#top" class="brand" aria-label="Hesham Gamal — back to top">
+        <svg class="brand-mark" aria-hidden="true"><use href="#logo-hg"/></svg>
+        <span class="brand-name">Hesham Gamal</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <ul class="nav-list" data-nav-list>
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#expertise">Expertise</a></li>
+          <li><a class="nav-link" href="#experience">Experience</a></li>
+          <li><a class="nav-link" href="#case-studies">Case Studies</a></li>
+          <li><a class="nav-link" href="#work">Work</a></li>
+          <li><a class="nav-link" href="#insights">Insights</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-indicator" aria-hidden="true" data-nav-indicator></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" data-theme-toggle>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </button>
+        <a class="btn btn-sm btn-ghost hide-sm" href="Hesham_Gamal.pdf" download="Hesham-Gamal-Senior-Software-Engineer-CV.pdf">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> CV
+        </a>
+        <a class="btn btn-sm btn-primary hide-sm" href="#contact">Let’s talk</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+          <span class="sr-only">Open menu</span>
+          <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Kept outside the header: the header's backdrop-filter would otherwise become the containing block of this fixed panel -->
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+      <nav aria-label="Mobile">
+        <ul>
+          <li><a href="#about"><span>01</span>About</a></li>
+          <li><a href="#expertise"><span>02</span>Expertise</a></li>
+          <li><a href="#experience"><span>03</span>Experience</a></li>
+          <li><a href="#case-studies"><span>04</span>Case Studies</a></li>
+          <li><a href="#work"><span>05</span>Selected Work</a></li>
+          <li><a href="#insights"><span>06</span>Insights</a></li>
+          <li><a href="#contact"><span>07</span>Contact</a></li>
+        </ul>
+      </nav>
+      <div class="mobile-menu-cta">
+        <a class="btn btn-primary" href="#contact">Let’s talk <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="Hesham_Gamal.pdf" download="Hesham-Gamal-Senior-Software-Engineer-CV.pdf"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download CV</a>
+      </div>
+  </div>
+
+  <main id="main">
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-glow hero-glow-a" aria-hidden="true" data-parallax="0.15"></div>
+      <div class="hero-glow hero-glow-b" aria-hidden="true" data-parallax="0.3"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="status-pill reveal" style="--i:0">
+            <span class="status-dot" aria-hidden="true"></span>
+            Cairo, Egypt · Open to on‑site, hybrid &amp; remote roles
+          </p>
+
+          <h1 class="hero-title" id="hero-title">
+            <span class="hero-name reveal-line"><span>Hesham Gamal</span></span>
+            <span class="hero-role reveal-line"><span>Senior Software Engineer</span></span>
+          </h1>
+
+          <p class="hero-tagline reveal-line"><span>Building <em class="text-gradient">scalable</em> digital experiences.</span></p>
+
+          <p class="hero-lead reveal" style="--i:4">
+            10+ years building large‑scale production web applications with <strong>Angular</strong> and
+            <strong>React</strong>, TypeScript and Node.js — national digital services for Saudi government,
+            banking and higher‑education organizations, and AI‑powered products.
+          </p>
+
+          <div class="hero-ctas reveal" style="--i:5">
+            <a class="btn btn-primary btn-lg" href="#case-studies">Explore my work <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost btn-lg" href="Hesham_Gamal.pdf" download="Hesham-Gamal-Senior-Software-Engineer-CV.pdf"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download CV</a>
+            <a class="btn btn-link" href="#contact">Contact me</a>
+          </div>
+
+          <ul class="hero-social reveal" style="--i:6" aria-label="Profiles">
+            <li><a href="https://www.linkedin.com/in/hesham-gamal-883905427/" target="_blank" rel="noopener" aria-label="LinkedIn profile (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+            <li><a href="https://github.com/hesham-gamal" target="_blank" rel="noopener" aria-label="GitHub profile (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a></li>
+            <li><a href="mailto:hesham.gamal23192@gmail.com" aria-label="Send an email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
+            <li><a href="https://wa.me/201090353855" target="_blank" rel="noopener" aria-label="WhatsApp (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></a></li>
+          </ul>
+        </div>
+
+        <!-- Portrait: drop a photo at assets/images/hesham-gamal.jpg and it replaces the monogram automatically -->
+        <div class="hero-visual reveal" style="--i:3">
+          <figure class="portrait">
+            <div class="portrait-frame">
+              <svg class="portrait-fallback" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo-hg-strokes"/></svg>
+              <img class="portrait-img" src="assets/images/hesham-gamal.jpg?v=8" alt="Hesham Gamal, Senior Software Engineer" width="800" height="1000" fetchpriority="high" decoding="async" onerror="this.remove()" />
+            </div>
+          </figure>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#about" aria-label="Scroll to About section">
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ============ At a glance ============ -->
+    <section class="glance" aria-labelledby="glance-title">
+      <div class="container">
+        <div class="glance-card reveal">
+          <h2 class="glance-title" id="glance-title">At a glance</h2>
+          <dl class="glance-grid">
+            <div><dt>Current role</dt><dd>Senior Software Engineer at <a href="https://patexs.com/" target="_blank" rel="noopener">Patexs</a></dd></div>
+            <div><dt>Experience</dt><dd>10+ years · since 2016</dd></div>
+            <div><dt>Core stack</dt><dd>Angular · React · Node.js · TypeScript · AI (RAG)</dd></div>
+            <div><dt>Industries</dt><dd>Government · Banking · Higher education · AI</dd></div>
+            <div><dt>Location</dt><dd>Cairo, Egypt · on‑site, hybrid or remote</dd></div>
+            <div><dt>Languages</dt><dd>Arabic (native) · English (professional)</dd></div>
+          </dl>
+          <div class="glance-actions">
+            <a class="btn btn-primary" href="mailto:hesham.gamal23192@gmail.com?subject=Senior%20Software%20Engineer%20opportunity"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> hesham.gamal23192@gmail.com</a>
+            <a class="btn btn-ghost" href="Hesham_Gamal.pdf" download="Hesham-Gamal-Senior-Software-Engineer-CV.pdf"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> CV (PDF)</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/hesham-gamal-883905427/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn</a>
+            <a class="btn btn-ghost" href="https://github.com/hesham-gamal" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Trust strip ============ -->
+    <section class="trust" aria-label="Organizations I have delivered work for">
+      <div class="container">
+        <p class="trust-label">Delivered digital services for</p>
+        <ul class="trust-list">
+          <li>Social Development Bank</li>
+          <li>Riyad Bank</li>
+          <li>Imam Mohammad Ibn Saud Islamic University</li>
+          <li>ZATCA</li>
+          <li>Ministry of Human Resources &amp; Social Development</li>
+          <li>Riyadh Economic Forum</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ About ============ -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="section-head">
+          <p class="eyebrow reveal"><span>01</span> About</p>
+          <h2 class="section-title reveal" id="about-title">Engineering <span class="text-gradient">national‑scale</span> digital services.</h2>
+        </div>
+
+        <div class="about-body">
+          <p class="lead reveal">
+            I’m a Senior Software Engineer with more than ten years of experience building large‑scale, production
+            web applications with Angular, React.js, TypeScript and Node.js. I ship production work in both Angular and
+            React, and choose the right tool for each product.
+          </p>
+          <p class="reveal">
+            At Patexs I own frontend architecture end to end — feature modules, reusable components, state
+            management, routing, forms and typed HTTP clients — for national digital services delivered to the Social
+            Development Bank, HRSD (Masar), Riyad Bank, ZATCA and Imam Mohammad Ibn Saud Islamic University. Most
+            recently I built the React.js and Node.js layers of an AI‑powered archive assistant for the Riyadh Economic Forum.
+          </p>
+          <p class="reveal">
+            I specialise in scalable SPA architecture, secure bilingual Arabic/English interfaces, accessibility and
+            performance. I mentor developers, lead code reviews, and work closely with backend, UX, QA, AI and product
+            teams in Agile/Scrum environments.
+          </p>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Expertise ============ -->
+    <section class="section expertise" id="expertise" aria-labelledby="expertise-title">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow reveal"><span>02</span> Technical expertise</p>
+            <h2 class="section-title reveal" id="expertise-title">Angular, React &amp; Node.js — with AI.</h2>
+          </div>
+          <p class="section-sub reveal">The three technologies I ship production work in every day, plus hands‑on experience building AI‑powered applications.</p>
+        </div>
+
+        <div class="bento">
+          <article class="bento-card bento-fw bento-angular spot reveal" style="--i:0">
+            <div class="bento-top">
+              <span class="bento-icon bento-icon-angular"><svg class="icon" aria-hidden="true"><use href="#i-angular"/></svg></span>
+              <span class="tag tag-angular">Core</span>
+            </div>
+            <h3>Angular</h3>
+            <p>Enterprise SPAs for government and banking — feature modules, routing, reactive forms, RxJS and typed HTTP services.</p>
+            <ul class="tech-list">
+              <li class="is-angular">Angular</li><li>RxJS</li><li>Reactive forms</li><li>TypeScript</li>
+            </ul>
+            <svg class="fw-watermark" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-angular"/></svg>
+          </article>
+
+          <article class="bento-card bento-fw bento-react spot reveal" style="--i:1">
+            <div class="bento-top">
+              <span class="bento-icon bento-icon-react"><svg class="icon" aria-hidden="true"><use href="#i-react"/></svg></span>
+              <span class="tag tag-react">Core</span>
+            </div>
+            <h3>React.js</h3>
+            <p>Product interfaces and AI applications — the IMSIU services portal and the Riyadh Chamber AI assistant.</p>
+            <ul class="tech-list">
+              <li class="is-react">React.js</li><li>JavaScript (ES6+)</li><li>TypeScript</li><li>AI chat UI</li>
+            </ul>
+            <svg class="fw-watermark" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-react"/></svg>
+          </article>
+
+          <article class="bento-card bento-fw bento-node spot reveal" style="--i:2">
+            <div class="bento-top">
+              <span class="bento-icon bento-icon-node"><svg class="icon" aria-hidden="true"><use href="#i-node"/></svg></span>
+              <span class="tag tag-node">Core</span>
+            </div>
+            <h3>Node.js</h3>
+            <p>Server layers and APIs — including the Node.js layer behind an AI assistant, secured with SSO and role‑based access.</p>
+            <ul class="tech-list">
+              <li class="is-node">Node.js</li><li>RESTful APIs</li><li>SSO / Active Directory</li><li>RBAC</li>
+            </ul>
+            <svg class="fw-watermark" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-node"/></svg>
+          </article>
+
+          <article class="bento-card bento-ai reveal" style="--i:3">
+            <div class="bento-ai-copy">
+              <span class="tag tag-ai"><svg class="icon" aria-hidden="true"><use href="#i-ai"/></svg> AI Applications</span>
+              <h3>Building AI‑powered products, not just using them.</h3>
+              <p>I built the React.js front end and Node.js layer of an AI‑powered Intelligent Archive Assistant for the Riyadh Economic Forum — a retrieval‑augmented (RAG) system with chat, suggested questions, document search and source‑cited answers in Arabic and English, working directly with AI engineers.</p>
+              <ul class="tech-list">
+                <li>AI chat interfaces</li><li>RAG front ends</li><li>Source‑cited answers</li><li>Bilingual AI UX</li><li>Permission‑scoped content</li>
+              </ul>
+              <button type="button" class="btn btn-light" data-case-open="case-ref" aria-haspopup="dialog">Read the AI case study <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+            <div class="bento-ai-visual" aria-hidden="true">
+              <div class="ai-chat">
+                <div class="ai-msg ai-msg-user">What were the key recommendations from last year’s forum?</div>
+                <div class="ai-msg ai-msg-bot">
+                  <span class="ai-msg-head"><svg class="icon"><use href="#i-ai"/></svg> Archive assistant</span>
+                  <span class="ai-line"></span><span class="ai-line"></span><span class="ai-line ai-line-short"></span>
+                  <span class="ai-cites"><span>[1] Forum report</span><span>[2] Session paper</span></span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card spot reveal" style="--i:4">
+            <div class="bento-top"><span class="bento-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span></div>
+            <h3>Architecture</h3>
+            <ul class="tech-list">
+              <li>SPA architecture</li><li>Component libraries</li><li>State management</li><li>Performance</li>
+            </ul>
+          </article>
+
+          <article class="bento-card spot reveal" style="--i:5">
+            <div class="bento-top"><span class="bento-icon"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span></div>
+            <h3>Web Foundations</h3>
+            <ul class="tech-list">
+              <li>HTML5</li><li>CSS3</li><li>SASS</li><li>Bootstrap</li><li>Responsive design</li>
+            </ul>
+          </article>
+
+          <article class="bento-card spot reveal" style="--i:6">
+            <div class="bento-top"><span class="bento-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></div>
+            <h3>Quality &amp; UX</h3>
+            <ul class="tech-list">
+              <li>Accessibility (WCAG)</li><li>Bilingual RTL/LTR</li><li>Code review</li><li>Figma</li><li>Adobe XD</li>
+            </ul>
+          </article>
+
+          <article class="bento-card spot reveal" style="--i:7">
+            <div class="bento-top"><span class="bento-icon"><svg class="icon" aria-hidden="true"><use href="#i-tools"/></svg></span></div>
+            <h3>DevOps &amp; Delivery</h3>
+            <ul class="tech-list">
+              <li>Git</li><li>CI/CD</li><li>Microsoft Azure</li><li>Agile / Scrum</li><li>Jira</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Experience ============ -->
+    <section class="section experience" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow reveal"><span>03</span> Experience</p>
+            <h2 class="section-title reveal" id="experience-title">Career timeline</h2>
+          </div>
+          <a class="btn btn-ghost reveal" href="Hesham_Gamal.pdf" download="Hesham-Gamal-Senior-Software-Engineer-CV.pdf"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Full CV (PDF)</a>
+        </div>
+
+        <ol class="timeline" data-timeline>
+          <li class="timeline-progress" aria-hidden="true"><span data-timeline-fill></span></li>
+
+          <li class="role reveal">
+            <div class="role-date"><time datetime="2022-11">Nov 2022</time> — Present</div>
+            <article class="role-card spot">
+              <header class="role-head">
+                <div>
+                  <h3>Senior Software Engineer</h3>
+                  <p class="role-company"><a href="https://patexs.com/" target="_blank" rel="noopener">Patexs <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a> <span class="muted">· Riyadh, Saudi Arabia</span></p>
+                </div>
+                <span class="tag tag-live"><span class="status-dot" aria-hidden="true"></span>Current</span>
+              </header>
+              <p>Enterprise web applications in Angular, React.js, TypeScript and Node.js for Saudi government, banking and higher‑education clients. I own the frontend architecture end to end: feature modules, reusable components, state management, routing, forms, typed HTTP clients and REST / Node.js integration.</p>
+              <ul class="role-points">
+                <li><strong>Riyadh Economic Forum (AI)</strong> — built the React.js and Node.js layers of an AI‑powered Intelligent Archive Assistant (RAG) with source‑cited answers in Arabic and English, secured with SSO.</li>
+                <li><strong>Social Development Bank</strong> — contributed to <strong>24+ services</strong> across the bank’s ecosystem and delivered the full Self‑Assessment journey used by financing intermediaries to measure regulatory compliance.</li>
+                <li><strong>HRSD (Masar)</strong> — delivered services used by government agencies, replacing paper‑based HR processes with digital workflows.</li>
+                <li><strong>Riyad Bank</strong> — digital journeys for Personal Loan, Auto Lease and Mortgage with consistent validation and API data across all three; took part in an assignment analysing more than <strong>750,000 financing applications</strong>.</li>
+                <li><strong>ZATCA</strong> — led delivery of three internal HR services. <strong>IMSIU</strong> — React unified services portal plus ticketing, media publishing and e‑forms.</li>
+                <li>Raise quality through code reviews, Git workflows, CI/CD, and performance and accessibility improvements.</li>
+              </ul>
+              <ul class="tech-list tech-list-sm" aria-label="Technologies">
+                <li class="is-angular">Angular</li><li class="is-react">React.js</li><li>TypeScript</li><li>Node.js</li><li>RxJS</li><li>SSO</li><li>CI/CD</li><li>Azure</li>
+              </ul>
+            </article>
+          </li>
+
+          <li class="role reveal">
+            <div class="role-date"><time datetime="2018-01">Jan 2018</time> — <time datetime="2022-10">Oct 2022</time></div>
+            <article class="role-card spot">
+              <header class="role-head">
+                <div>
+                  <h3>Senior UI Designer / Software Engineer</h3>
+                  <p class="role-company"><a href="https://brandbourne.com/" target="_blank" rel="noopener">Brandbourne <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a> <span class="muted">· Egypt</span></p>
+                </div>
+              </header>
+              <p>Led UI and application engineering for multiple web products, mentored developers and set coding standards for Angular, TypeScript, HTML and CSS.</p>
+              <ul class="role-points">
+                <li>Converted UX designs and requirements into production Angular modules, reusable components and REST‑connected features that stayed maintainable as products scaled.</li>
+                <li>Designed component hierarchy, module structure and data flow for multi‑role platforms, separating admin, client and operational workflows.</li>
+                <li>Delivered <strong>Hourz</strong>, a project, resource and time‑tracking platform with client, resource and admin roles.</li>
+                <li>Delivered <strong>Quizt</strong>, an education platform covering admin, teacher, student and parent workflows.</li>
+              </ul>
+              <ul class="tech-list tech-list-sm" aria-label="Technologies">
+                <li class="is-angular">Angular</li><li>TypeScript</li><li>REST APIs</li><li>SASS</li><li>Bootstrap</li><li>Adobe XD</li>
+              </ul>
+            </article>
+          </li>
+
+          <li class="role reveal">
+            <div class="role-date"><time datetime="2016-01">Jan 2016</time> — <time datetime="2017-12">Dec 2017</time></div>
+            <article class="role-card spot">
+              <header class="role-head">
+                <div>
+                  <h3>UI Designer / Developer</h3>
+                  <p class="role-company">WISYST <span class="muted">· Egypt</span></p>
+                </div>
+              </header>
+              <ul class="role-points">
+                <li>Built responsive production web interfaces with HTML, CSS and JavaScript for websites and web applications.</li>
+                <li>Converted client requirements into consistent, reusable layout and styling patterns across projects.</li>
+              </ul>
+              <ul class="tech-list tech-list-sm" aria-label="Skills">
+                <li>UI design</li><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>jQuery</li><li>Bootstrap</li><li>Responsive design</li><li>Photoshop</li><li>Adobe XD</li>
+              </ul>
+            </article>
+          </li>
+
+          <li class="role role-edu reveal">
+            <div class="role-date"><time datetime="2014-05">May 2014</time></div>
+            <article class="role-card spot">
+              <header class="role-head">
+                <div>
+                  <h3>Bachelor of Computer Science – Information Systems</h3>
+                  <p class="role-company">Menoufia University <span class="muted">· Egypt</span></p>
+                </div>
+              </header>
+              <p>Graduation project: E‑learning system — graded Excellent. Languages: Arabic (native), English (professional working proficiency).</p>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ Case studies ============ -->
+    <section class="section cases" id="case-studies" aria-labelledby="cases-title">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow reveal"><span>04</span> Featured case studies</p>
+            <h2 class="section-title reveal" id="cases-title">Enterprise &amp; government platforms</h2>
+          </div>
+          <p class="section-sub reveal">National services used by citizens, customers and government employees — plus an AI assistant. Visuals are original illustrations; client systems are not shown.</p>
+        </div>
+
+        <div class="case-grid">
+          <article class="case-card case-card-lg spot reveal" style="--i:0">
+            <button class="case-hit" type="button" data-case-open="case-ref" aria-haspopup="dialog">
+              <span class="sr-only">Open case study: Riyadh Economic Forum AI Archive Assistant</span>
+            </button>
+            <div class="case-visual"><span class="ai-badge"><svg class="icon" aria-hidden="true"><use href="#i-ai"/></svg> AI‑powered</span><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#viz-ref"/></svg><span class="client-logo"><img src="assets/images/clients/riyadh-chamber.jpg" alt="Riyadh Chamber logo" width="640" height="192" loading="lazy" decoding="async" /></span></div>
+            <div class="case-body">
+              <p class="case-meta case-meta-ai"><svg class="icon" aria-hidden="true"><use href="#i-ai"/></svg> AI application · Enterprise</p>
+              <h3>Riyadh Economic Forum <span class="muted">· AI Archive Assistant</span></h3>
+              <p>An <strong>AI‑powered</strong> archive assistant: I built the React.js front end and the Node.js layer — AI chat, document search and source‑cited answers in Arabic and English.</p>
+              <ul class="tech-list tech-list-sm"><li class="is-ai">AI · RAG</li><li class="is-react">React.js</li><li class="is-node">Node.js</li><li>SSO</li></ul>
+              <span class="case-cta">Read case study <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            </div>
+          </article>
+          <article class="case-card spot reveal" style="--i:1">
+            <button class="case-hit" type="button" data-case-open="case-riyad" aria-haspopup="dialog">
+              <span class="sr-only">Open case study: Riyad Bank</span>
+            </button>
+            <div class="case-visual"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#viz-riyad"/></svg><span class="client-logo"><img src="assets/images/clients/riyadh-bank.jpg" alt="Riyad Bank logo" width="640" height="192" loading="lazy" decoding="async" /></span></div>
+            <div class="case-body">
+              <p class="case-meta">Banking</p>
+              <h3>Riyad Bank</h3>
+              <p>Digital journeys for Shariah‑compliant financing products, plus an assignment analysing 750,000+ financing applications.</p>
+              <span class="case-cta">Read case study <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            </div>
+          </article>
+          <article class="case-card spot reveal" style="--i:2">
+            <button class="case-hit" type="button" data-case-open="case-zatca" aria-haspopup="dialog">
+              <span class="sr-only">Open case study: ZATCA</span>
+            </button>
+            <div class="case-visual"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#viz-zatca"/></svg><span class="client-logo"><img src="assets/images/clients/zakat.jpg" alt="Zakat, Tax and Customs Authority logo" width="640" height="192" loading="lazy" decoding="async" /></span></div>
+            <div class="case-body">
+              <p class="case-meta">Government · Enterprise HR</p>
+              <h3>Zakat, Tax &amp; Customs Authority <span class="muted">(ZATCA)</span></h3>
+              <p>Led delivery of three internal HR services.</p>
+              <span class="case-cta">Read case study <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            </div>
+          </article>
+          <article class="case-card case-card-lg spot reveal" style="--i:0">
+            <button class="case-hit" type="button" data-case-open="case-sdb" aria-haspopup="dialog">
+              <span class="sr-only">Open case study: Social Development Bank</span>
+            </button>
+            <div class="case-visual"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#viz-sdb"/></svg><span class="client-logo"><img src="assets/images/clients/sdb.jpg" alt="Social Development Bank logo" width="640" height="192" loading="lazy" decoding="async" /></span></div>
+            <div class="case-body">
+              <p class="case-meta">Government · Financial services</p>
+              <h3>Social Development Bank <span class="muted">(SDB)</span></h3>
+              <p>24+ national e‑services across the bank’s ecosystem, including the full Self‑Assessment journey used by financing intermediaries to measure regulatory compliance.</p>
+              <ul class="tech-list tech-list-sm"><li class="is-angular">Angular</li><li>TypeScript</li><li>REST APIs</li></ul>
+              <span class="case-cta">Read case study <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            </div>
+          </article>
+          <article class="case-card spot reveal" style="--i:1">
+            <button class="case-hit" type="button" data-case-open="case-hrsd" aria-haspopup="dialog">
+              <span class="sr-only">Open case study: HRSD Masar</span>
+            </button>
+            <div class="case-visual"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#viz-hrsd"/></svg><span class="client-logo"><img src="assets/images/clients/hrsd.jpg" alt="Ministry of Human Resources and Social Development logo" width="640" height="192" loading="lazy" decoding="async" /></span></div>
+            <div class="case-body">
+              <p class="case-meta">Government · Enterprise HR</p>
+              <h3>Ministry of Human Resources &amp; Social Development <span class="muted">(HRSD)</span></h3>
+              <p>Masar services used by government agencies, replacing paper‑based HR processes.</p>
+              <span class="case-cta">Read case study <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            </div>
+          </article>
+          <article class="case-card spot reveal" style="--i:2">
+            <button class="case-hit" type="button" data-case-open="case-imsiu" aria-haspopup="dialog">
+              <span class="sr-only">Open case study: IMSIU</span>
+            </button>
+            <div class="case-visual"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#viz-imsiu"/></svg><span class="client-logo"><img src="assets/images/clients/imam.jpg" alt="Imam Mohammad Ibn Saud Islamic University logo" width="640" height="192" loading="lazy" decoding="async" /></span></div>
+            <div class="case-body">
+              <p class="case-meta">Higher education · Enterprise</p>
+              <h3>Imam Mohammad Ibn Saud Islamic University <span class="muted">(IMSIU)</span></h3>
+              <p>Unified services portal plus ticketing, media publishing and e‑forms, built with React.</p>
+              <ul class="tech-list tech-list-sm"><li class="is-react">React.js</li><li>REST APIs</li></ul>
+              <span class="case-cta">Read case study <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Selected work ============ -->
+    <section class="section work" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow reveal"><span>05</span> Selected work</p>
+            <h2 class="section-title reveal" id="work-title">Platforms, products &amp; websites</h2>
+          </div>
+          <div class="work-summary reveal">
+            <span><strong>28</strong> projects</span>
+            <span><strong>6</strong> case studies</span>
+            <span><strong>6</strong> categories</span>
+          </div>
+        </div>
+
+        <div class="filters reveal" role="group" aria-label="Filter projects by category" data-filters>
+          <button type="button" class="filter is-active" aria-pressed="true" data-filter="all">All</button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="gov">Government Platforms</button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="bank">Banking &amp; Financial Services</button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="enterprise">Enterprise Applications</button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="ai">AI Applications</button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="corporate">Corporate Websites</button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="digital">Digital Experiences</button>
+        </div>
+        <p class="sr-only" aria-live="polite" data-filter-status></p>
+      </div>
+
+      <div class="work-stage">
+        <ul class="work-grid" data-work-grid>
+          <!-- Enterprise / gov / banking: open case studies -->
+          <li class="work-item" data-cats="ai enterprise">
+            <button type="button" class="work-card spot" data-case-open="case-ref" aria-haspopup="dialog">
+              <span class="work-chip">AI · Enterprise</span><span class="work-go">Case study <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="work-thumb work-thumb-viz"><span class="ai-badge"><svg class="icon" aria-hidden="true"><use href="#i-ai"/></svg> AI</span><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#viz-ref"/></svg><span class="client-logo"><img src="assets/images/clients/riyadh-chamber.jpg" alt="Riyadh Chamber logo" width="640" height="192" loading="lazy" decoding="async" /></span></span>
+              <span class="work-info"><span class="work-title">Riyadh Economic Forum</span><span class="work-desc">AI assistant · React · Node.js · Case study</span></span>
+            </button>
+          </li>
+          <li class="work-item" data-cats="gov bank enterprise">
+            <button type="button" class="work-card spot" data-case-open="case-sdb" aria-haspopup="dialog">
+              <span class="work-chip">Government</span><span class="work-go">Case study <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="work-thumb work-thumb-viz"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#viz-sdb"/></svg><span class="client-logo"><img src="assets/images/clients/sdb.jpg" alt="Social Development Bank logo" width="640" height="192" loading="lazy" decoding="async" /></span></span>
+              <span class="work-info"><span class="work-title">Social Development Bank</span><span class="work-desc">24+ national e‑services · Case study</span></span>
+            </button>
+          </li>
+          <li class="work-item" data-cats="bank enterprise">
+            <button type="button" class="work-card spot" data-case-open="case-riyad" aria-haspopup="dialog">
+              <span class="work-chip">Banking</span><span class="work-go">Case study <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="work-thumb work-thumb-viz"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#viz-riyad"/></svg><span class="client-logo"><img src="assets/images/clients/riyadh-bank.jpg" alt="Riyad Bank logo" width="640" height="192" loading="lazy" decoding="async" /></span></span>
+              <span class="work-info"><span class="work-title">Riyad Bank</span><span class="work-desc">Digital financing journeys · Case study</span></span>
+            </button>
+          </li>
+          <li class="work-item" data-cats="gov enterprise">
+            <button type="button" class="work-card spot" data-case-open="case-zatca" aria-haspopup="dialog">
+              <span class="work-chip">Government</span><span class="work-go">Case study <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="work-thumb work-thumb-viz"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#viz-zatca"/></svg><span class="client-logo"><img src="assets/images/clients/zakat.jpg" alt="Zakat, Tax and Customs Authority logo" width="640" height="192" loading="lazy" decoding="async" /></span></span>
+              <span class="work-info"><span class="work-title">ZATCA</span><span class="work-desc">Employee management services · Case study</span></span>
+            </button>
+          </li>
+          <li class="work-item" data-cats="gov enterprise">
+            <button type="button" class="work-card spot" data-case-open="case-hrsd" aria-haspopup="dialog">
+              <span class="work-chip">Government</span><span class="work-go">Case study <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="work-thumb work-thumb-viz"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#viz-hrsd"/></svg><span class="client-logo"><img src="assets/images/clients/hrsd.jpg" alt="Ministry of Human Resources and Social Development logo" width="640" height="192" loading="lazy" decoding="async" /></span></span>
+              <span class="work-info"><span class="work-title">HRSD · Masar</span><span class="work-desc">Government employee services · Case study</span></span>
+            </button>
+          </li>
+          <li class="work-item" data-cats="gov enterprise">
+            <button type="button" class="work-card spot" data-case-open="case-imsiu" aria-haspopup="dialog">
+              <span class="work-chip">Government</span><span class="work-go">Case study <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="work-thumb work-thumb-viz"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#viz-imsiu"/></svg><span class="client-logo"><img src="assets/images/clients/imam.jpg" alt="Imam Mohammad Ibn Saud Islamic University logo" width="640" height="192" loading="lazy" decoding="async" /></span></span>
+              <span class="work-info"><span class="work-title">IMSIU</span><span class="work-desc">University services portal · React · Case study</span></span>
+            </button>
+          </li>
+
+          <!-- Corporate websites -->
+          <li class="work-item" data-cats="corporate">
+            <a class="work-card spot" href="https://realmark.com.eg/" target="_blank" rel="noopener">
+              <span class="work-chip">Corporate website</span><span class="work-go">Visit site <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-thumb"><img src="assets/images/work/real.jpg" alt="Real Mark real-estate website homepage" width="540" height="275" loading="lazy" decoding="async" /></span>
+              <span class="work-info"><span class="work-title">Real Mark <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-desc">Real‑estate listings portal</span></span>
+            </a>
+          </li>
+          <li class="work-item" data-cats="corporate">
+            <a class="work-card spot" href="https://zaytoundevelopments.com/en" target="_blank" rel="noopener">
+              <span class="work-chip">Corporate website</span><span class="work-go">Visit site <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-thumb"><img src="assets/images/work/zaytoun.jpg" alt="Zaytoun Developments website homepage" width="540" height="275" loading="lazy" decoding="async" /></span>
+              <span class="work-info"><span class="work-title">Zaytoun Developments <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-desc">Real‑estate developer website</span></span>
+            </a>
+          </li>
+          <li class="work-item" data-cats="corporate">
+            <a class="work-card spot" href="https://realtyexperts-eg.com/" target="_blank" rel="noopener">
+              <span class="work-chip">Corporate website</span><span class="work-go">Visit site <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-thumb"><img src="assets/images/work/realt.jpg" alt="Realty Experts website homepage" width="540" height="275" loading="lazy" decoding="async" /></span>
+              <span class="work-info"><span class="work-title">Realty Experts <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-desc">Real‑estate brokerage website</span></span>
+            </a>
+          </li>
+          <li class="work-item" data-cats="corporate">
+            <a class="work-card spot" href="https://adsero.me/" target="_blank" rel="noopener">
+              <span class="work-chip">Corporate website</span><span class="work-go">Visit site <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-thumb"><img src="assets/images/work/adsero.jpg" alt="Adsero law firm website homepage" width="800" height="407" loading="lazy" decoding="async" /></span>
+              <span class="work-info"><span class="work-title">Adsero <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-desc">Law firm website</span></span>
+            </a>
+          </li>
+          <li class="work-item" data-cats="corporate">
+            <a class="work-card spot" href="https://zenitharabia.com/en" target="_blank" rel="noopener">
+              <span class="work-chip">Corporate website</span><span class="work-go">Visit site <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-thumb"><img src="assets/images/work/zenit.jpg" alt="Zenith Arabia website homepage" width="540" height="275" loading="lazy" decoding="async" /></span>
+              <span class="work-info"><span class="work-title">Zenith Arabia <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-desc">Technology solutions company website</span></span>
+            </a>
+          </li>
+          <li class="work-item" data-cats="corporate">
+            <a class="work-card spot" href="https://alfthgroup.com/" target="_blank" rel="noopener">
+              <span class="work-chip">Corporate website</span><span class="work-go">Visit site <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-thumb"><img src="assets/images/work/alfath.jpg" alt="Alfath Group website homepage" width="800" height="407" loading="lazy" decoding="async" /></span>
+              <span class="work-info"><span class="work-title">Alfath Group <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-desc">Corporate group website</span></span>
+            </a>
+          </li>
+          <li class="work-item" data-cats="corporate">
+            <a class="work-card spot" href="https://brandbourne.com/" target="_blank" rel="noopener">
+              <span class="work-chip">Corporate website</span><span class="work-go">Visit site <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-thumb"><img src="assets/images/work/brand.jpg" alt="Brandbourne agency website homepage" width="540" height="275" loading="lazy" decoding="async" /></span>
+              <span class="work-info"><span class="work-title">Brandbourne <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-desc">Creative agency website</span></span>
+            </a>
+          </li>
+          <li class="work-item" data-cats="corporate">
+            <a class="work-card spot" href="https://brand-aid.pro/" target="_blank" rel="noopener">
+              <span class="work-chip">Corporate website</span><span class="work-go">Visit site <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-thumb"><img src="assets/images/work/brand1.jpg" alt="Brand Aid marketing solutions website" width="540" height="270" loading="lazy" decoding="async" /></span>
+              <span class="work-info"><span class="work-title">Brand Aid <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-desc">Marketing &amp; production agency website</span></span>
+            </a>
+          </li>
+          <li class="work-item" data-cats="corporate">
+            <a class="work-card spot" href="https://ylfoundation.org/" target="_blank" rel="noopener">
+              <span class="work-chip">Corporate website</span><span class="work-go">Visit site <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-thumb"><img src="assets/images/work/yl.jpg" alt="YL Foundation website homepage" width="800" height="407" loading="lazy" decoding="async" /></span>
+              <span class="work-info"><span class="work-title">YL Foundation <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-desc">Foundation website</span></span>
+            </a>
+          </li>
+          <li class="work-item" data-cats="corporate">
+            <a class="work-card spot" href="https://hesham-gamal.com/projects/venus/" target="_blank" rel="noopener">
+              <span class="work-chip">Corporate website</span><span class="work-go">Visit site <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-thumb"><img src="assets/images/work/venus.jpg" alt="Venus Group website homepage" width="800" height="407" loading="lazy" decoding="async" /></span>
+              <span class="work-info"><span class="work-title">Venus Group <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-desc">Corporate website · Live demo</span></span>
+            </a>
+          </li>
+          <li class="work-item" data-cats="corporate">
+            <div class="work-card is-archived">
+              <span class="work-chip">Corporate website</span><span class="work-go">Archived </span><span class="work-thumb"><img src="assets/images/work/hre.jpg" alt="HRE Properties website homepage" width="540" height="275" loading="lazy" decoding="async" /></span>
+              <span class="work-info"><span class="work-title">HRE Properties</span><span class="work-desc">Real‑estate website · Archived</span></span>
+            </div>
+          </li>
+          <li class="work-item" data-cats="corporate">
+            <div class="work-card is-archived">
+              <span class="work-chip">Corporate website</span><span class="work-go">Archived </span><span class="work-thumb"><img src="assets/images/work/grm.jpg" alt="GRM and Partners website homepage" width="540" height="275" loading="lazy" decoding="async" /></span>
+              <span class="work-info"><span class="work-title">GRM &amp; Partners</span><span class="work-desc">Energy‑efficiency consultancy · Archived</span></span>
+            </div>
+          </li>
+
+          <!-- Digital experiences -->
+          <li class="work-item" data-cats="digital">
+            <a class="work-card spot" href="https://hesham-gamal.com/projects/syanat-center/" target="_blank" rel="noopener">
+              <span class="work-chip">Digital experience</span><span class="work-go">Visit site <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-thumb"><img src="assets/images/work/syant.jpg" alt="Syanat Center maintenance services platform" width="540" height="275" loading="lazy" decoding="async" /></span>
+              <span class="work-info"><span class="work-title">Syanat Center <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-desc">Maintenance services platform · Live demo</span></span>
+            </a>
+          </li>
+          <li class="work-item" data-cats="digital">
+            <a class="work-card spot" href="https://hesham-gamal.com/projects/onsi/" target="_blank" rel="noopener">
+              <span class="work-chip">Digital experience</span><span class="work-go">Visit site <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-thumb"><img src="assets/images/work/onsi.jpg" alt="ONSI fashion e-commerce storefront" width="800" height="407" loading="lazy" decoding="async" /></span>
+              <span class="work-info"><span class="work-title">ONSI <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-desc">Fashion e‑commerce storefront · Live demo</span></span>
+            </a>
+          </li>
+          <li class="work-item" data-cats="digital">
+            <a class="work-card spot" href="https://hesham-gamal.com/projects/frushka/" target="_blank" rel="noopener">
+              <span class="work-chip">Digital experience</span><span class="work-go">Visit site <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-thumb"><img src="assets/images/work/fruska.jpg" alt="Frushka fashion e-commerce storefront" width="800" height="400" loading="lazy" decoding="async" /></span>
+              <span class="work-info"><span class="work-title">Frushka <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-desc">Fashion e‑commerce storefront · Live demo</span></span>
+            </a>
+          </li>
+          <li class="work-item" data-cats="digital">
+            <a class="work-card spot" href="https://hesham-gamal.com/projects/zahy/" target="_blank" rel="noopener">
+              <span class="work-chip">Digital experience</span><span class="work-go">Visit site <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-thumb"><img src="assets/images/work/zahy.jpg" alt="Zahy Market online store" width="540" height="270" loading="lazy" decoding="async" /></span>
+              <span class="work-info"><span class="work-title">Zahy Market <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-desc">E‑commerce storefront · Live demo</span></span>
+            </a>
+          </li>
+          <li class="work-item" data-cats="digital">
+            <a class="work-card spot" href="https://newlevelxr.com/en" target="_blank" rel="noopener">
+              <span class="work-chip">Digital experience</span><span class="work-go">Visit site <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-thumb"><img src="assets/images/work/xr.jpg" alt="New Level XR website homepage" width="540" height="275" loading="lazy" decoding="async" /></span>
+              <span class="work-info"><span class="work-title">New Level XR <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-desc">Immersive XR studio website</span></span>
+            </a>
+          </li>
+          <li class="work-item" data-cats="digital">
+            <a class="work-card spot" href="https://newlevelegypt.com/en" target="_blank" rel="noopener">
+              <span class="work-chip">Digital experience</span><span class="work-go">Visit site <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-thumb"><img src="assets/images/work/new_level.jpg" alt="New Level Events website homepage" width="540" height="275" loading="lazy" decoding="async" /></span>
+              <span class="work-info"><span class="work-title">New Level Events <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-desc">Events company website</span></span>
+            </a>
+          </li>
+          <li class="work-item" data-cats="digital">
+            <a class="work-card spot" href="https://crafty-workshop.com/" target="_blank" rel="noopener">
+              <span class="work-chip">Digital experience</span><span class="work-go">Visit site <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-thumb"><img src="assets/images/work/crafty.jpg" alt="Crafty workshop website homepage" width="800" height="407" loading="lazy" decoding="async" /></span>
+              <span class="work-info"><span class="work-title">Crafty <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-desc">Creative workshop website</span></span>
+            </a>
+          </li>
+          <li class="work-item" data-cats="digital">
+            <a class="work-card spot" href="https://natroun.com/" target="_blank" rel="noopener">
+              <span class="work-chip">Digital experience</span><span class="work-go">Visit site <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-thumb"><img src="assets/images/work/natroun.jpg" alt="Natroun Foods product website" width="800" height="407" loading="lazy" decoding="async" /></span>
+              <span class="work-info"><span class="work-title">Natroun Foods <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-desc">Food brand website</span></span>
+            </a>
+          </li>
+          <li class="work-item" data-cats="digital">
+            <a class="work-card spot" href="https://www.freeziana.com/" target="_blank" rel="noopener">
+              <span class="work-chip">Digital experience</span><span class="work-go">Visit site <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-thumb"><img src="assets/images/work/freeziana.jpg" alt="Freeziana food brand website" width="800" height="407" loading="lazy" decoding="async" /></span>
+              <span class="work-info"><span class="work-title">Freeziana <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-desc">Food brand website</span></span>
+            </a>
+          </li>
+          <li class="work-item" data-cats="digital">
+            <a class="work-card spot" href="https://bakelandegypt.com/en" target="_blank" rel="noopener">
+              <span class="work-chip">Digital experience</span><span class="work-go">Visit site <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-thumb"><img src="assets/images/work/bakeland.jpg" alt="Bakeland Egypt website homepage" width="540" height="275" loading="lazy" decoding="async" /></span>
+              <span class="work-info"><span class="work-title">Bakeland Egypt <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span><span class="work-desc">Bakery brand website</span></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ Journey ============ -->
+    <section class="section journey" id="journey" aria-labelledby="journey-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal"><span>06</span> Journey</p>
+          <h2 class="section-title reveal" id="journey-title">From interfaces to <span class="text-gradient">intelligent platforms</span>.</h2>
+        </div>
+
+        <ol class="journey-track">
+          <li class="journey-step reveal" style="--i:0">
+            <span class="journey-year">2014 – 2017</span>
+            <h3>Foundations</h3>
+            <p>Computer Science degree at Menoufia University, then responsive production interfaces in HTML, CSS and JavaScript at WISYST.</p>
+          </li>
+          <li class="journey-step reveal" style="--i:1">
+            <span class="journey-year">2018 – 2022</span>
+            <h3>Products &amp; leadership</h3>
+            <p>At Brandbourne, moved into Angular application engineering — multi‑role platforms like Hourz and Quizt — while mentoring developers and setting coding standards.</p>
+          </li>
+          <li class="journey-step reveal" style="--i:2">
+            <span class="journey-year">2022 →</span>
+            <h3>National‑scale services</h3>
+            <p>At Patexs, owning frontend architecture for Saudi government, banking and higher‑education platforms used by citizens, customers and government agencies.</p>
+          </li>
+          <li class="journey-step journey-step-now reveal" style="--i:3">
+            <span class="journey-year">Now</span>
+            <h3>AI‑powered applications</h3>
+            <p>Building AI interfaces with AI engineers — chat, RAG front ends and source‑cited answers — on top of a decade of web engineering.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ Insights (LinkedIn posts) ============ -->
+    <section class="section insights" id="insights" aria-labelledby="insights-title">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow reveal"><span>07</span> Insights</p>
+            <h2 class="section-title reveal" id="insights-title">Notes from the field</h2>
+          </div>
+          <div class="insights-head reveal">
+            <p class="section-sub">Practical posts on Angular, React, Node.js and AI interfaces — shared on LinkedIn.</p>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/hesham-gamal-883905427/recent-activity/all/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg> Follow on LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slider reveal" data-slider>
+        <ul class="slider-track" data-slider-track tabindex="0" aria-label="LinkedIn posts, scroll horizontally">
+            <!-- linkedin-posts:start -->
+            <li class="post-card">
+              <a class="post-link" href="https://www.linkedin.com/feed/update/urn:li:share:7533454917303177218/" target="_blank" rel="noopener" aria-label="Signal Forms in practice — read on LinkedIn (opens in a new tab)">
+                <span class="post-media"><img src="assets/images/posts/0004-signal-forms-in-practice.jpg" alt="Side-by-side code comparison titled &quot;Same login form, two APIs&quot;. Left, Reactive Forms: a FormGroup with email and password FormControls using Validators.required and Validators.email, bound with formControl. Right, Signal Forms in Angular v22: a signal holding email and password, a form created from it with required and email rules that include custom messages, and inputs bound with the formField directive." width="540" height="675" loading="lazy" decoding="async" /></span>
+                <span class="post-body">
+                  <span class="post-meta"><span class="post-tag">Frontend</span><time datetime="2026-12-01">Dec 1, 2026</time></span>
+                  <span class="post-title">Signal Forms in practice</span>
+                  <span class="post-excerpt">Signal Forms became stable in Angular v22. Here's what actually changes when you rebuild a familiar Reactive Form with it.</span>
+                  <span class="post-cta">Read on LinkedIn <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+                </span>
+              </a>
+            </li>
+            <li class="post-card">
+              <a class="post-link" href="https://www.linkedin.com/feed/update/urn:li:share:7533093296622018560/" target="_blank" rel="noopener" aria-label="Frontend architecture for multi-role platforms — read on LinkedIn (opens in a new tab)">
+                <span class="post-media"><img src="assets/images/posts/0003-multi-role-architecture.jpg" alt="Diagram of a multi-role frontend: an app shell with authentication, navigation and layout sits on top of three lazy-loaded feature areas — Admin, Client and Operations. All three use a shared layer of UI components, form controls, API clients and RTL/i18n utilities that has no role logic. A permissions service, loaded once from the backend at sign-in, feeds route guards and one show/hide directive, and a note says the backend authorizes every action." width="540" height="675" loading="lazy" decoding="async" /></span>
+                <span class="post-body">
+                  <span class="post-meta"><span class="post-tag">Architecture</span><time datetime="2026-11-30">Nov 30, 2026</time></span>
+                  <span class="post-title">Frontend architecture for multi-role platforms</span>
+                  <span class="post-excerpt">Most enterprise platforms aren't one app. They're three or four apps sharing a login.</span>
+                  <span class="post-cta">Read on LinkedIn <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+                </span>
+              </a>
+            </li>
+            <li class="post-card">
+              <a class="post-link" href="https://www.linkedin.com/feed/update/urn:li:share:7532754220786188288/" target="_blank" rel="noopener" aria-label="Angular v22: three APIs now production-ready — read on LinkedIn (opens in a new tab)">
+                <span class="post-media"><img src="assets/images/posts/0002-angular-v22.jpg" alt="Card titled &quot;Angular v22: now production-ready&quot; listing three stable APIs — Signal Forms, resource and httpResource, and Angular Aria — with a short TypeScript example of httpResource loading a forecast for a city signal, and a footer noting the new @Service decorator and injectAsync." width="540" height="675" loading="lazy" decoding="async" /></span>
+                <span class="post-body">
+                  <span class="post-meta"><span class="post-tag">Frontend</span><time datetime="2026-11-29">Nov 29, 2026</time></span>
+                  <span class="post-title">Angular v22: three APIs now production-ready</span>
+                  <span class="post-excerpt">Angular v20 reached the end of long-term support on November 28. If your team is still on it, the upgrade target is Angular v22 — and v22 is a good reason to move, not just a deadline.</span>
+                  <span class="post-cta">Read on LinkedIn <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+                </span>
+              </a>
+            </li>
+            <!-- linkedin-posts:end -->
+            <li class="post-card post-card-cta">
+              <a class="post-link" href="https://www.linkedin.com/in/hesham-gamal-883905427/recent-activity/all/" target="_blank" rel="noopener">
+                <span class="post-cta-inner">
+                  <svg class="post-cta-logo" aria-hidden="true"><use href="#i-linkedin"/></svg>
+                  <span class="post-title">More posts every week</span>
+                  <span class="post-excerpt">Follow along for practical notes on enterprise frontends, Node.js and building AI‑powered products.</span>
+                  <span class="btn btn-light">See all posts <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+                </span>
+              </a>
+            </li>
+        </ul>
+        <div class="container slider-controls">
+          <div class="slider-progress" aria-hidden="true"><span data-slider-progress></span></div>
+          <div class="slider-buttons">
+            <button type="button" class="slider-btn" data-slider-prev aria-label="Previous posts"><svg class="icon" aria-hidden="true" style="transform:rotate(180deg)"><use href="#i-arrow"/></svg></button>
+            <button type="button" class="slider-btn" data-slider-next aria-label="Next posts"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Contact ============ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-card spot reveal">
+          <div class="contact-glow" aria-hidden="true"></div>
+          <p class="eyebrow"><span>08</span> Contact</p>
+          <h2 class="contact-title" id="contact-title">Hiring a senior software engineer?</h2>
+          <p class="contact-lead">I’m open to Senior Software Engineer, Senior Frontend and Angular roles — on‑site, hybrid or remote. The fastest way to reach me is email or LinkedIn.</p>
+
+          <div class="contact-actions">
+            <a class="btn btn-primary btn-lg" href="mailto:hesham.gamal23192@gmail.com?subject=Senior%20Software%20Engineer%20opportunity"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Email me</a>
+            <a class="btn btn-ghost btn-lg" href="https://www.linkedin.com/in/hesham-gamal-883905427/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn</a>
+            <a class="btn btn-ghost btn-lg" href="https://github.com/hesham-gamal" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a>
+            <a class="btn btn-ghost btn-lg" href="Hesham_Gamal.pdf" download="Hesham-Gamal-Senior-Software-Engineer-CV.pdf"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download CV</a>
+          </div>
+
+          <ul class="contact-list">
+            <li>
+              <span class="contact-k">Email</span>
+              <span class="contact-v">
+                <a href="mailto:hesham.gamal23192@gmail.com">hesham.gamal23192@gmail.com</a>
+                <button type="button" class="icon-btn" data-copy="hesham.gamal23192@gmail.com" aria-label="Copy email address"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+              </span>
+            </li>
+            <li>
+              <span class="contact-k">Phone</span>
+              <span class="contact-v"><a href="tel:+201090353855">+20 109 035 3855</a> <a class="contact-alt" href="https://wa.me/201090353855" target="_blank" rel="noopener">WhatsApp</a></span>
+            </li>
+            <li>
+              <span class="contact-k">LinkedIn</span>
+              <span class="contact-v"><a href="https://www.linkedin.com/in/hesham-gamal-883905427/" target="_blank" rel="noopener">linkedin.com/in/hesham-gamal-883905427</a></span>
+            </li>
+            <li>
+              <span class="contact-k">GitHub</span>
+              <span class="contact-v"><a href="https://github.com/hesham-gamal" target="_blank" rel="noopener">github.com/hesham-gamal</a></span>
+            </li>
+            <li>
+              <span class="contact-k">Location</span>
+              <span class="contact-v"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-pin"/></svg> Cairo, Egypt — on‑site, hybrid or remote</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p class="footer-brand"><svg class="footer-mark" aria-hidden="true"><use href="#logo-hg"/></svg><span>© <span data-year>2026</span> Hesham Gamal. Designed &amp; engineered by hand.</span></p>
+      <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/hesham-gamal-883905427/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/hesham-gamal" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.facebook.com/HeshamGamalHS" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="mailto:hesham.gamal23192@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="Back to top" data-to-top>
+    <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>
+  </button>
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <!-- ============ Case study dialogs ============ -->
+  <dialog class="case-dialog" id="case-ref" aria-labelledby="case-ref-title">
+    <div class="case-dialog-inner">
+      <button class="dialog-close icon-btn" type="button" data-case-close aria-label="Close case study"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <div class="case-dialog-visual"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#viz-ref"/></svg><span class="client-logo"><img src="assets/images/clients/riyadh-chamber.jpg" alt="Riyadh Chamber logo" width="640" height="192" loading="lazy" decoding="async" /></span></div>
+      <div class="case-dialog-body">
+        <p class="case-meta case-meta-ai"><svg class="icon" aria-hidden="true"><use href="#i-ai"/></svg> Case study · AI application · Enterprise</p>
+        <h2 id="case-ref-title">Riyadh Economic Forum — Intelligent Archive Assistant</h2>
+        <dl class="case-facts"><div><dt>Client</dt><dd>Riyadh Economic Forum (Riyadh Chamber)</dd></div><div><dt>Stack</dt><dd>React.js · Node.js · AI (RAG)</dd></div><div><dt>Team</dt><dd>Built with AI engineers</dd></div></dl>
+        <h3>Overview</h3>
+        <p>An AI‑powered assistant that lets users explore the Riyadh Economic Forum’s archive by asking questions in Arabic or English, with answers grounded in the forum’s own documents.</p>
+        <div class="ai-callout">
+          <svg class="icon" aria-hidden="true"><use href="#i-ai"/></svg>
+          <p><strong>AI in production.</strong> A retrieval‑augmented generation (RAG) assistant: the AI retrieves passages from the archive and answers with citations, so every response can be traced back to its source document.</p>
+        </div>
+        <h3>My contribution</h3>
+        <p>Built the <strong>React.js</strong> front end and the <strong>Node.js</strong> layer together with the AI engineering team:</p>
+        <ul>
+          <li>Chat interface with suggested questions.</li>
+          <li>Source‑cited answers that link each response back to the documents it came from.</li>
+          <li>Document search and filters across the archive.</li>
+          <li>Admin views.</li>
+          <li>Bilingual Arabic/English interface.</li>
+          <li>Secured with SSO and permission‑scoped content.</li>
+        </ul>
+        <h3>Engineering focus</h3>
+        <p>A retrieval‑augmented (RAG) front end has to make AI answers trustworthy: citations must be visible and verifiable, and access rules must hold for every result. The work combined chat UX, search and identity‑aware content in one bilingual interface.</p>
+        <h3>Technologies</h3>
+        <ul class="tech-list tech-list-sm"><li class="is-ai">AI · RAG</li><li class="is-react">React.js</li><li class="is-node">Node.js</li><li>AI chat interface</li><li>Source citations</li><li>SSO</li><li>RTL/LTR</li></ul>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="case-dialog" id="case-sdb" aria-labelledby="case-sdb-title">
+    <div class="case-dialog-inner">
+      <button class="dialog-close icon-btn" type="button" data-case-close aria-label="Close case study"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <div class="case-dialog-visual"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#viz-sdb"/></svg><span class="client-logo"><img src="assets/images/clients/sdb.jpg" alt="Social Development Bank logo" width="640" height="192" loading="lazy" decoding="async" /></span></div>
+      <div class="case-dialog-body">
+        <p class="case-meta">Case study · Government · Financial services</p>
+        <h2 id="case-sdb-title">Social Development Bank (SDB)</h2>
+        <dl class="case-facts"><div><dt>Role</dt><dd>Senior Software Engineer</dd></div><div><dt>Scope</dt><dd>24+ services</dd></div><div><dt>Public site</dt><dd><a href="https://sdb.gov.sa" target="_blank" rel="noopener">sdb.gov.sa</a></dd></div></dl>
+        <h3>Overview</h3>
+        <p>The Social Development Bank provides financing and support programs for individuals, families and small businesses in Saudi Arabia through a set of national e‑services.</p>
+        <h3>My contribution</h3>
+        <p>Contributed to more than 24 services within the SDB ecosystem, building and enhancing national e‑services:</p>
+        <ul>
+          <li>Delivered the full <strong>Self‑Assessment</strong> journey used by financing intermediaries to measure regulatory compliance.</li>
+          <li><strong>Partner Portal</strong> and <strong>Productive Family Portal</strong>.</li>
+          <li><strong>Jussor Platform</strong>.</li>
+          <li><strong>Hala</strong>, <strong>Zood Al‑Ajyal</strong>, financing products and freelance work incentives.</li>
+        </ul>
+        <h3>Engineering focus</h3>
+        <p>Many services in one ecosystem need one consistent experience. The work relied on reusable components and shared patterns for forms, validation and API integration so each service fits the same product.</p>
+        <h3>Technologies</h3>
+        <ul class="tech-list tech-list-sm"><li class="is-angular">Angular</li><li>TypeScript</li><li>REST APIs</li></ul>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="case-dialog" id="case-riyad" aria-labelledby="case-riyad-title">
+    <div class="case-dialog-inner">
+      <button class="dialog-close icon-btn" type="button" data-case-close aria-label="Close case study"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <div class="case-dialog-visual"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#viz-riyad"/></svg><span class="client-logo"><img src="assets/images/clients/riyadh-bank.jpg" alt="Riyad Bank logo" width="640" height="192" loading="lazy" decoding="async" /></span></div>
+      <div class="case-dialog-body">
+        <p class="case-meta">Case study · Banking</p>
+        <h2 id="case-riyad-title">Riyad Bank</h2>
+        <dl class="case-facts"><div><dt>Role</dt><dd>Senior Software Engineer</dd></div><div><dt>Scale</dt><dd>750,000+ applications analysed</dd></div><div><dt>Public site</dt><dd><a href="https://www.riyadbank.com" target="_blank" rel="noopener">riyadbank.com</a></dd></div></dl>
+        <h3>Overview</h3>
+        <p>Riyad Bank is one of the largest banks in Saudi Arabia. The work covered digital customer journeys for Shariah‑compliant financing products.</p>
+        <h3>My contribution</h3>
+        <p>Delivered digital customer journeys for three products:</p>
+        <ul>
+          <li><strong>Personal Loan</strong> — Shariah‑compliant personal financing with flexible options.</li>
+          <li><strong>Auto Lease</strong> — online auto leasing through flexible installment programs.</li>
+          <li><strong>Mortgage Loan</strong> — digital journeys for customers buying or building a home.</li>
+          <li>Took part in an assignment involving the analysis of more than <strong>750,000 financing applications</strong>.</li>
+        </ul>
+        <h3>Engineering focus</h3>
+        <p>Three products, one standard: validation and API data were kept consistent across all three journeys, so customers get the same reliable experience whichever product they apply for.</p>
+        <h3>Technologies</h3>
+        <ul class="tech-list tech-list-sm"><li class="is-angular">Angular</li><li>TypeScript</li><li>REST APIs</li></ul>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="case-dialog" id="case-zatca" aria-labelledby="case-zatca-title">
+    <div class="case-dialog-inner">
+      <button class="dialog-close icon-btn" type="button" data-case-close aria-label="Close case study"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <div class="case-dialog-visual"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#viz-zatca"/></svg><span class="client-logo"><img src="assets/images/clients/zakat.jpg" alt="Zakat, Tax and Customs Authority logo" width="640" height="192" loading="lazy" decoding="async" /></span></div>
+      <div class="case-dialog-body">
+        <p class="case-meta">Case study · Government · Enterprise HR</p>
+        <h2 id="case-zatca-title">Zakat, Tax &amp; Customs Authority (ZATCA)</h2>
+        <dl class="case-facts"><div><dt>Role</dt><dd>Led delivery</dd></div><div><dt>Project</dt><dd>Internal HR services</dd></div><div><dt>Public site</dt><dd><a href="https://zatca.gov.sa" target="_blank" rel="noopener">zatca.gov.sa</a></dd></div></dl>
+        <h3>Overview</h3>
+        <p>Internal HR services for ZATCA employees.</p>
+        <h3>My contribution</h3>
+        <p>Led delivery of three internal HR services:</p>
+        <ul>
+          <li><strong>Transfer for Special Circumstances</strong> — employee transfers for health, family or special needs.</li>
+          <li><strong>Internal Job Posting</strong> — internal recruitment supporting career growth and mobility.</li>
+          <li><strong>Rotation</strong> — cross‑department rotation management for skill development and knowledge sharing.</li>
+        </ul>
+        <h3>Engineering focus</h3>
+        <p>Request‑and‑approval services share structure, so request forms, status tracking and approval views could be designed once and reused across all three.</p>
+        <h3>Technologies</h3>
+        <ul class="tech-list tech-list-sm"><li class="is-angular">Angular</li><li>TypeScript</li><li>REST APIs</li></ul>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="case-dialog" id="case-hrsd" aria-labelledby="case-hrsd-title">
+    <div class="case-dialog-inner">
+      <button class="dialog-close icon-btn" type="button" data-case-close aria-label="Close case study"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <div class="case-dialog-visual"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#viz-hrsd"/></svg><span class="client-logo"><img src="assets/images/clients/hrsd.jpg" alt="Ministry of Human Resources and Social Development logo" width="640" height="192" loading="lazy" decoding="async" /></span></div>
+      <div class="case-dialog-body">
+        <p class="case-meta">Case study · Government · Enterprise HR</p>
+        <h2 id="case-hrsd-title">Ministry of Human Resources &amp; Social Development (HRSD)</h2>
+        <dl class="case-facts"><div><dt>Role</dt><dd>Senior Software Engineer</dd></div><div><dt>Project</dt><dd>Masar platform</dd></div><div><dt>Public site</dt><dd><a href="https://masar.sa" target="_blank" rel="noopener">masar.sa</a></dd></div></dl>
+        <h3>Overview</h3>
+        <p>Masar is a government platform for HR services used by public‑sector agencies.</p>
+        <h3>My contribution</h3>
+        <p>Delivered Masar services used by government agencies, replacing paper‑based HR processes with digital workflows:</p>
+        <ul>
+          <li><strong>Relatives Disclosure</strong></li>
+          <li><strong>Grievance</strong></li>
+          <li><strong>Organizational Structures</strong></li>
+          <li><strong>Excellence Job</strong></li>
+          <li><strong>Job Exception</strong></li>
+        </ul>
+        <h3>Engineering focus</h3>
+        <p>Turning paper processes into digital workflows means modelling formal approval chains and organizational hierarchies clearly for users across many government agencies.</p>
+        <h3>Technologies</h3>
+        <ul class="tech-list tech-list-sm"><li class="is-angular">Angular</li><li>TypeScript</li><li>REST APIs</li></ul>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="case-dialog" id="case-imsiu" aria-labelledby="case-imsiu-title">
+    <div class="case-dialog-inner">
+      <button class="dialog-close icon-btn" type="button" data-case-close aria-label="Close case study"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <div class="case-dialog-visual"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#viz-imsiu"/></svg><span class="client-logo"><img src="assets/images/clients/imam.jpg" alt="Imam Mohammad Ibn Saud Islamic University logo" width="640" height="192" loading="lazy" decoding="async" /></span></div>
+      <div class="case-dialog-body">
+        <p class="case-meta">Case study · Higher education · Enterprise</p>
+        <h2 id="case-imsiu-title">Imam Mohammad Ibn Saud Islamic University (IMSIU)</h2>
+        <dl class="case-facts"><div><dt>Role</dt><dd>Senior Software Engineer</dd></div><div><dt>Audience</dt><dd>Students, faculty &amp; staff</dd></div><div><dt>Public site</dt><dd><a href="https://imamu.edu.sa" target="_blank" rel="noopener">imamu.edu.sa</a></dd></div></dl>
+        <h3>Overview</h3>
+        <p>University‑wide digital services for students, faculty and staff.</p>
+        <h3>My contribution</h3>
+        <ul>
+          <li><strong>Unified services portal</strong> — one place for student, faculty and staff services.</li>
+          <li><strong>Ticketing</strong> — service requests and support.</li>
+          <li><strong>Media publishing</strong> — news, announcements and events.</li>
+          <li><strong>E‑forms and workflow</strong> — electronic forms with approvals.</li>
+          <li><strong>Mobile‑integrated services</strong>.</li>
+        </ul>
+        <h3>Engineering focus</h3>
+        <p>Several systems serving the same audiences benefit from shared building blocks; e‑forms in particular call for configurable components that render and validate many form types from one implementation.</p>
+        <h3>Technologies</h3>
+        <ul class="tech-list tech-list-sm"><li class="is-react">React.js</li><li>JavaScript (ES6+)</li><li>REST APIs</li><li>RTL/LTR</li></ul>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="assets/js/site.js?v=9" defer></script>
+</body>
+</html>

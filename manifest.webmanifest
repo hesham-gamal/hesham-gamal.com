@@ -1,0 +1,14 @@
+{
+  "name": "Hesham Gamal — Senior Software Engineer",
+  "short_name": "Hesham Gamal",
+  "description": "Portfolio of Hesham Gamal, Senior Software Engineer (Angular, React, Node.js).",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "icons": [
+    { "src": "/assets/images/favicon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/assets/images/logo.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

@@ -1,0 +1,33 @@
+# Private / local working folders — never published
+.backup/
+_upload/
+.claude/
+error_log
+.well-known/
+
+# Legacy site (pre-2026 redesign) and old client demos — not part of this codebase
+projects/
+mixin/
+Hesham_Gamal.html
+assets/sass/
+assets/vendor/
+assets/css/style.css
+assets/css/style.css.map
+assets/js/main.js
+assets/images/about.png
+assets/images/big_logo.png
+assets/images/lines.png
+assets/images/logo.png
+assets/images/portfolio/
+assets/images/skills/
+assets/images/web-app/
+
+# Original photo source files (the optimized portrait is assets/images/hesham-gamal.jpg)
+assets/images/hesham-gamal2.jpeg
+
+# OS / editor noise
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
