@@ -1431,6 +1431,7 @@ a.work-card:hover, button.work-card:hover { transform: translateY(-4px); box-sha
    Quick Bytes — daily visual tips (grid of LinkedIn tip images)
    ========================================================================== */
 .quick-bytes[hidden], [data-qb-nav][hidden] { display: none !important; }
+.qb-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .qb-grid {
   list-style: none;
   margin: 0;
