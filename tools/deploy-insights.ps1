@@ -6,7 +6,8 @@
 #     ... -Force   upload even if the live site does not look like the new design yet
 # Credentials come from tools\ftp-setup.ps1 (encrypted per Windows user). Uses curl.exe built into Windows.
 # ASCII only: Windows PowerShell 5.1 reads BOM-less files as ANSI.
-param([switch]$Test, [switch]$Force, [string]$ConfigPath)
+#     ... -Files index.html,Hesham_Gamal.pdf   upload exactly these site files (paths relative to the site folder)
+param([switch]$Test, [switch]$Force, [string]$ConfigPath, [string[]]$Files)
 
 $ErrorActionPreference = 'Stop'
 $site = Split-Path -Parent $PSScriptRoot
@@ -69,12 +70,16 @@ try {
     exit 0
   }
 
-  $files = @(Get-Item (Join-Path $site 'index.html'))
-  $postsDir = Join-Path $site 'assets\images\posts'
-  if (Test-Path $postsDir) { $files += Get-ChildItem $postsDir -Filter '*.jpg' }
+  if ($Files) {
+    $toUpload = @($Files | ForEach-Object { Get-Item (Join-Path $site ($_ -replace '/', '\')) })
+  } else {
+    $toUpload = @(Get-Item (Join-Path $site 'index.html'))
+    $postsDir = Join-Path $site 'assets\images\posts'
+    if (Test-Path $postsDir) { $toUpload += Get-ChildItem $postsDir -Filter '*.jpg' }
+  }
 
   $failed = 0
-  foreach ($f in $files) {
+  foreach ($f in $toUpload) {
     $rel = $f.FullName.Substring($site.Length + 1) -replace '\\', '/'
     $r = Invoke-Curl @('--ftp-create-dirs', '-T', $f.FullName, ($base + '/' + $rel))
     if ($r.Code -eq 0) { Say ("uploaded " + $rel) } else { $failed++; Say ("FAILED " + $rel + " (curl exit " + $r.Code + "): " + $r.Out) }
