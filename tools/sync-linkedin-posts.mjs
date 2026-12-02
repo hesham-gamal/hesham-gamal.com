@@ -73,6 +73,41 @@ $g.Dispose(); $bmp.Dispose(); $img.Dispose()`;
   execFileSync("powershell", ["-NoProfile", "-NonInteractive", "-Command", ps], { stdio: "inherit" });
 }
 
+// Fallback cover for a post published without an image: a title card in the same
+// dark style as the post images (gradient, pink->purple accent, kicker, title, name).
+function titleCover(dest, kicker, title) {
+  if (existsSync(dest)) return;
+  const q = (s) => s.replace(/'/g, "''");
+  const ps = `
+Add-Type -AssemblyName System.Drawing
+$bmp = New-Object System.Drawing.Bitmap 540, 675
+$g = [System.Drawing.Graphics]::FromImage($bmp)
+$g.SmoothingMode = 'AntiAlias'; $g.TextRenderingHint = 'AntiAliasGridFit'
+$rect = New-Object System.Drawing.Rectangle 0, 0, 540, 675
+$bg = New-Object System.Drawing.Drawing2D.LinearGradientBrush $rect, ([System.Drawing.ColorTranslator]::FromHtml('#0f1226')), ([System.Drawing.ColorTranslator]::FromHtml('#1a1036')), 45
+$g.FillRectangle($bg, $rect)
+$bar = New-Object System.Drawing.Rectangle 40, 48, 60, 4
+$acc = New-Object System.Drawing.Drawing2D.LinearGradientBrush $bar, ([System.Drawing.ColorTranslator]::FromHtml('#ff2d6f')), ([System.Drawing.ColorTranslator]::FromHtml('#a855f7')), 0
+$g.FillRectangle($acc, $bar)
+$pink = New-Object System.Drawing.SolidBrush ([System.Drawing.ColorTranslator]::FromHtml('#ff5c8d'))
+$white = [System.Drawing.Brushes]::White
+$muted = New-Object System.Drawing.SolidBrush ([System.Drawing.ColorTranslator]::FromHtml('#b9bdd6'))
+$g.DrawString('${q(kicker.toUpperCase())}', (New-Object System.Drawing.Font 'Segoe UI Semibold', 11), $pink, 38, 68)
+$tf = New-Object System.Drawing.Font 'Segoe UI', 30, ([System.Drawing.FontStyle]::Bold)
+$g.DrawString('${q(title)}', $tf, $white, (New-Object System.Drawing.RectangleF 36, 100, 470, 460))
+$pen = New-Object System.Drawing.Pen ([System.Drawing.Color]::FromArgb(30, 255, 255, 255))
+$g.DrawLine($pen, 40, 612, 500, 612)
+$g.DrawString('Hesham Gamal', (New-Object System.Drawing.Font 'Segoe UI Semibold', 10.5), $white, 38, 628)
+$sf = New-Object System.Drawing.StringFormat; $sf.Alignment = 'Far'
+$g.DrawString('Angular · React · Node.js', (New-Object System.Drawing.Font 'Segoe UI', 10), $muted, (New-Object System.Drawing.RectangleF 240, 629, 262, 24), $sf)
+$codec = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq 'image/jpeg' }
+$p = New-Object System.Drawing.Imaging.EncoderParameters 1
+$p.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawing.Imaging.Encoder]::Quality, [long]88)
+$bmp.Save('${q(dest)}', $codec, $p)
+$g.Dispose(); $bmp.Dispose()`;
+  execFileSync("powershell", ["-NoProfile", "-NonInteractive", "-Command", ps], { stdio: "inherit" });
+}
+
 // ---- read the publish log
 const logPath = join(CONTENT, "published.jsonl");
 if (!existsSync(logPath)) {
@@ -97,23 +132,24 @@ for (const e of entries.sort((a, b) => new Date(b.publishedAt) - new Date(a.publ
   const meta = existsSync(join(dir, "meta.json")) ? JSON.parse(readFileSync(join(dir, "meta.json"), "utf8")) : {};
   const text = readFileSync(join(dir, "post.txt"), "utf8");
   const alt = existsSync(join(dir, "alt.txt")) ? readFileSync(join(dir, "alt.txt"), "utf8").trim() : meta.topic || folder;
-  let image = null;
+  const title = meta.topic || folder.replace(/^\d+-/, "").replace(/-/g, " ");
+  const tag = PILLARS[(meta.pillar || "").toLowerCase()] || "Engineering";
   const png = join(dir, "image.png");
-  if (existsSync(png)) {
-    const outDir = join(SITE, "assets", "images", "posts");
-    mkdirSync(outDir, { recursive: true });
-    resizeImage(png, join(outDir, `${folder}.jpg`));
-    image = `assets/images/posts/${folder}.jpg`;
-  }
+  const outDir = join(SITE, "assets", "images", "posts");
+  const jpg = join(outDir, `${folder}.jpg`);
+  mkdirSync(outDir, { recursive: true });
+  const hasOwnImage = existsSync(png);
+  if (hasOwnImage) resizeImage(png, jpg);
+  else titleCover(jpg, tag, title); // published without an image -> generated title card
   posts.push({
     folder,
     url: e.url,
     date: e.publishedAt,
-    title: meta.topic || folder.replace(/^\d+-/, "").replace(/-/g, " "),
-    tag: PILLARS[(meta.pillar || "").toLowerCase()] || "Engineering",
+    title,
+    tag,
     excerpt: excerpt(text),
-    alt,
-    image,
+    alt: hasOwnImage ? alt : `Title card: ${title}`,
+    image: `assets/images/posts/${folder}.jpg`,
   });
   if (posts.length >= MAX) break;
 }
