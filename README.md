@@ -4,7 +4,7 @@ Source of my personal portfolio — **[hesham-gamal.com](https://hesham-gamal.co
 
 Hand-built with plain HTML, CSS and vanilla JavaScript: no framework, no build step, no runtime dependencies.
 
-![Portfolio preview](assets/images/og-image.jpg)
+![Portfolio preview](assets/images/og-hesham-gamal.jpg)
 
 ## Highlights
 
