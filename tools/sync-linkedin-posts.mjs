@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Sync published LinkedIn posts into the portfolio's "Insights" slider.
+ * Sync published LinkedIn posts into the portfolio: articles go to the "Insights" slider,
+ * Quick Byte tips (meta.series === "quick-byte") go to the "Quick Bytes" grid.
  *
  * Reads the LinkedIn content engine's publish log (G:\linkedin\content\published.jsonl),
  * takes each post's topic, first paragraph, image and LinkedIn URL, and writes:
@@ -27,6 +28,7 @@ const arg = (name, fallback) => {
 };
 const CONTENT = resolve(arg("content", "G:\\linkedin\\content"));
 const MAX = Number(arg("max", "12"));
+const TIPS_MAX = Number(arg("tips", "8"));
 
 const PILLARS = {
   frontend: "Frontend",
@@ -120,9 +122,18 @@ const entries = readFileSync(logPath, "utf8")
   .map((l) => JSON.parse(l))
   .filter((e) => e.url && e.source);
 
+// Quick Byte tips get a more specific tag from their hashtags (Angular / React / Node.js / AI)
+const HASHTAG_TAGS = [["#angular", "Angular"], ["#react", "React"], ["#nodejs", "Node.js"], ["#ai", "AI"]];
+const tipTag = (text, fallback) => {
+  const tags = (text.match(/#\w+/g) || []).map((t) => t.toLowerCase());
+  for (const [h, label] of HASHTAG_TAGS) if (tags.includes(h)) return label;
+  return fallback;
+};
+
 // newest first, one card per post folder
 const seen = new Set();
-const posts = [];
+const posts = []; // long-form articles -> Insights slider
+const tips = []; // Quick Byte series -> Quick Bytes grid
 for (const e of entries.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))) {
   const folder = basename(e.source.replace(/\\/g, "/"));
   if (seen.has(folder)) continue;
@@ -141,7 +152,7 @@ for (const e of entries.sort((a, b) => new Date(b.publishedAt) - new Date(a.publ
   const hasOwnImage = existsSync(png);
   if (hasOwnImage) resizeImage(png, jpg);
   else titleCover(jpg, tag, title); // published without an image -> generated title card
-  posts.push({
+  const item = {
     folder,
     url: e.url,
     date: e.publishedAt,
@@ -150,9 +161,16 @@ for (const e of entries.sort((a, b) => new Date(b.publishedAt) - new Date(a.publ
     excerpt: excerpt(text),
     alt: hasOwnImage ? alt : `Title card: ${title}`,
     image: `assets/images/posts/${folder}.jpg`,
-  });
-  if (posts.length >= MAX) break;
+  };
+  if (meta.series === "quick-byte") {
+    tips.push({ ...item, num: meta.num, title: meta.title || title.replace(/^Quick Byte:\s*/i, ""), tag: tipTag(text, meta.pillar === "backend" ? "Backend" : tag) });
+  } else {
+    posts.push(item);
+  }
+  if (posts.length >= MAX && tips.length >= TIPS_MAX) break;
 }
+posts.splice(MAX);
+tips.splice(TIPS_MAX);
 
 // ---- build static card markup
 const card = (p) => `            <li class="post-card">
@@ -179,7 +197,36 @@ if (i < 0 || j < 0) {
 }
 const block = `${START}\n${posts.map(card).join("\n")}\n            ${END}`;
 html = html.slice(0, i) + block + html.slice(j + END.length);
+
+// ---- Quick Bytes grid (hidden, with its nav links, until the first tip is published)
+const tipCard = (t) => {
+  const num = t.num ? `#${String(t.num).padStart(2, "0")}` : "";
+  return `            <li class="qb-card">
+              <a class="qb-link" href="${esc(t.url)}" target="_blank" rel="noopener" aria-label="Quick Byte ${num}: ${esc(t.title)} — view on LinkedIn (opens in a new tab)">
+                <span class="qb-media"><img src="${t.image}" alt="${esc(t.alt)}" width="540" height="675" loading="lazy" decoding="async" /></span>
+                <span class="qb-body">
+                  <span class="qb-meta"><span class="qb-num">${num}</span><span class="qb-tag">${esc(t.tag)}</span><time datetime="${t.date.slice(0, 10)}">${fmtDate(t.date)}</time></span>
+                  <span class="qb-title">${esc(t.title)}</span>
+                </span>
+              </a>
+            </li>`;
+};
+const QS = "<!-- quick-bytes:start -->";
+const QE = "<!-- quick-bytes:end -->";
+const qi = html.indexOf(QS);
+const qj = html.indexOf(QE);
+if (qi >= 0 && qj > qi) {
+  html = html.slice(0, qi) + `${QS}\n${tips.map(tipCard).join("\n")}\n            ${QE}` + html.slice(qj + QE.length);
+  const hide = tips.length ? "" : " hidden";
+  html = html
+    .replace(/<section class="section quick-bytes" id="quick-bytes" aria-labelledby="qb-title"( hidden)?>/, `<section class="section quick-bytes" id="quick-bytes" aria-labelledby="qb-title"${hide}>`)
+    .replace(/<li data-qb-nav( hidden)?>/g, `<li data-qb-nav${hide}>`);
+} else {
+  console.warn("Quick Bytes markers not found in index.html; skipping the tips grid");
+}
 writeFileSync(indexPath, html, "utf8");
 
 console.log(`Synced ${posts.length} LinkedIn post(s) into index.html:`);
 for (const p of posts) console.log(`  ${p.date.slice(0, 10)}  ${p.title}`);
+console.log(`Quick Bytes: ${tips.length} tip(s)${tips.length ? "" : " (section hidden until the first one is published)"}`);
+for (const t of tips) console.log(`  ${t.date.slice(0, 10)}  #${t.num} ${t.title}`);

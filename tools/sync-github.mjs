@@ -2,14 +2,15 @@
 /**
  * Mirror published LinkedIn posts to GitHub.
  *
- *  1. engineering-notes repo  -> one article per published post (notes/<date>-<slug>/README.md + image)
- *                                 and an index README listing every article
+ *  1. engineering-notes repo  -> one article per published post (notes/<date>-<slug>/README.md + image),
+ *                                 one page per Quick Byte tip (quick-bytes/<NN>-<slug>/) + a gallery,
+ *                                 and an index README listing both
  *  2. profile README repo     -> the "Latest posts on LinkedIn" block between the linkedin-posts markers
  *  3. this site's repo        -> commits index.html + assets/images/posts after the slider sync
  *
  * Then commits and pushes each repo that changed (git uses the GitHub CLI credential helper).
  *
- * Usage:  node tools/sync-github.mjs [--no-push] [--content G:\linkedin\content]
+ * Usage:  node tools/sync-github.mjs [--no-push | --dry] [--content G:\linkedin\content] [--profiles G:\github-profile]
  * Run it after tools/sync-linkedin-posts.mjs (it reuses the resized post images from the site).
  */
 import { readFileSync, writeFileSync, existsSync, mkdirSync, copyFileSync, readdirSync } from "node:fs";
@@ -21,6 +22,7 @@ const SITE = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
 const arg = (n, d) => { const i = args.indexOf(`--${n}`); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
 const PUSH = !args.includes("--no-push");
+const DRY = args.includes("--dry"); // write files only: no commits, no pushes (for previews)
 const CONTENT = resolve(arg("content", "G:\\linkedin\\content"));
 const PROFILE_ROOT = resolve(arg("profiles", "G:\\github-profile"));
 const NOTES = join(PROFILE_ROOT, "engineering-notes");
@@ -36,7 +38,7 @@ const log = (m) => console.log(`[github] ${m}`);
 const logPath = join(CONTENT, "published.jsonl");
 if (!existsSync(logPath)) { console.error(`Publish log not found: ${logPath}`); process.exit(1); }
 const seen = new Set();
-const posts = readFileSync(logPath, "utf8").split(/\r?\n/).filter(Boolean).map((l) => JSON.parse(l))
+let posts = readFileSync(logPath, "utf8").split(/\r?\n/).filter(Boolean).map((l) => JSON.parse(l))
   .filter((e) => e.url && e.source)
   .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
   .flatMap((e) => {
@@ -47,10 +49,12 @@ const posts = readFileSync(logPath, "utf8").split(/\r?\n/).filter(Boolean).map((
     const meta = existsSync(join(dir, "meta.json")) ? JSON.parse(readFileSync(join(dir, "meta.json"), "utf8")) : {};
     const date = e.publishedAt.slice(0, 10);
     const slug = folder.replace(/^\d+-/, "");
+    const isTip = meta.series === "quick-byte";
+    const num = String(meta.num || "").padStart(2, "0");
     return [{
-      folder, date, url: e.url, slug,
-      dirName: `${date}-${slug}`,
-      title: meta.topic || slug.replace(/-/g, " "),
+      folder, date, url: e.url, slug, isTip, num,
+      dirName: isTip ? `${num}-${slug.replace(/^qb\d+-/, "")}` : `${date}-${slug}`,
+      title: isTip ? (meta.title || (meta.topic || slug).replace(/^Quick Byte:\s*/i, "")) : (meta.topic || slug.replace(/-/g, " ")),
       tag: PILLARS[(meta.pillar || "").toLowerCase()] || "Engineering",
       // LinkedIn-style bullets (→ / •) become Markdown list items so they don't merge into one paragraph
       text: readFileSync(join(dir, "post.txt"), "utf8").replace(/\r\n/g, "\n").trim()
@@ -60,7 +64,15 @@ const posts = readFileSync(logPath, "utf8").split(/\r?\n/).filter(Boolean).map((
       image: join(SITE, "assets", "images", "posts", `${folder}.jpg`),
     }];
   });
-log(`${posts.length} published post(s)`);
+const all = posts;
+const HASHTAG_TAGS = [["#angular", "Angular"], ["#react", "React"], ["#nodejs", "Node.js"], ["#ai", "AI"]];
+for (const p of all) {
+  const tags = (p.text.match(/#\w+/g) || []).map((t) => t.toLowerCase());
+  p.tipTag = (HASHTAG_TAGS.find(([h]) => tags.includes(h)) || [null, p.tag === "Node.js" ? "Backend" : p.tag])[1];
+}
+const tips = all.filter((p) => p.isTip); // Quick Byte series -> quick-bytes/ gallery
+posts = all.filter((p) => !p.isTip); // long-form articles -> notes/
+log(`${posts.length} article(s), ${tips.length} quick byte(s)`);
 
 // ---------- 1) engineering-notes articles + index
 mkdirSync(join(NOTES, "notes"), { recursive: true });
@@ -82,12 +94,74 @@ ${hasImg ? `<img src="cover.jpg" alt="${p.alt.replace(/"/g, "&quot;")}" width="4
 `;
   writeFileSync(join(dir, "README.md"), md, "utf8");
 }
+// ---------- 1b) Quick Bytes: one page per tip + a gallery index
+const GH = "https://github.com/hesham-gamal/engineering-notes/blob/main";
+if (tips.length) {
+  mkdirSync(join(NOTES, "quick-bytes"), { recursive: true });
+  for (const t of tips) {
+    const dir = join(NOTES, "quick-bytes", t.dirName);
+    mkdirSync(dir, { recursive: true });
+    const hasImg = existsSync(t.image);
+    if (hasImg) copyFileSync(t.image, join(dir, "image.jpg"));
+    const sources = t.sources.length ? `\n\n---\n\n**Sources**\n\n${t.sources.map((s) => `- <${s.replace(/[)>.,]+$/, "")}>`).join("\n")}` : "";
+    const md = `# Quick Byte #${t.num} — ${t.title}
+
+\`${t.tipTag}\` · ${fmt(t.date)} · [Originally posted on LinkedIn](${t.url})
+
+${hasImg ? `<img src="image.jpg" alt="${t.alt.replace(/"/g, "&quot;")}" width="540">\n\n` : ""}${t.text}${sources}
+
+---
+
+[← All Quick Bytes](../README.md) · [Discuss on LinkedIn](${t.url}) · [hesham-gamal.com](https://hesham-gamal.com/#quick-bytes)
+`;
+    writeFileSync(join(dir, "README.md"), md, "utf8");
+  }
+  // gallery: 3 tips per row, newest first
+  const cell = (t) => `<a href="${t.dirName}/README.md"><img src="${t.dirName}/image.jpg" alt="Quick Byte #${t.num}: ${t.title.replace(/"/g, "&quot;")}" width="260"></a><br><sub><b>#${t.num}</b> · <a href="${t.dirName}/README.md">${t.title}</a></sub>`;
+  const rowsQ = [];
+  for (let k = 0; k < tips.length; k += 3) {
+    const chunk = tips.slice(k, k + 3);
+    rowsQ.push(`<tr>\n${chunk.map((t) => `<td align="center" valign="top" width="33%">${cell(t)}</td>`).join("\n")}\n</tr>`);
+  }
+  const gallery = `# Quick Bytes
+
+One idea, one picture — short visual tips and comparisons on **Angular**, **React**, **Node.js**, **AI** and **architecture**, by [Hesham Gamal](https://hesham-gamal.com).
+
+A new one is posted on [LinkedIn](${LINKEDIN_ACTIVITY}) every morning and added here automatically.
+
+<table>
+${rowsQ.join("\n")}
+</table>
+
+---
+
+[← Engineering notes](../README.md) · [Follow on LinkedIn](${LINKEDIN_ACTIVITY}) · [hesham-gamal.com](https://hesham-gamal.com/#quick-bytes)
+`;
+  writeFileSync(join(NOTES, "quick-bytes", "README.md"), gallery, "utf8");
+  log(`engineering-notes: ${tips.length} quick byte(s) written`);
+}
+
+// ---------- engineering-notes index (articles + latest Quick Bytes)
 const rows = posts.map((p) => `| ${fmt(p.date)} | [${p.title}](notes/${p.dirName}/README.md) | ${p.tag} | [LinkedIn](${p.url}) |`).join("\n");
+const latestTips = tips.slice(0, 4);
+const tipsBlock = latestTips.length ? `
+## Quick Bytes
+
+Short visual tips, one a day. [See all ${tips.length} →](quick-bytes/README.md)
+
+<table>
+<tr>
+${latestTips.map((t) => `<td align="center" valign="top" width="25%"><a href="quick-bytes/${t.dirName}/README.md"><img src="quick-bytes/${t.dirName}/image.jpg" alt="Quick Byte #${t.num}: ${t.title.replace(/"/g, "&quot;")}" width="190"></a><br><sub><b>#${t.num}</b> ${t.title}</sub></td>`).join("\n")}
+</tr>
+</table>
+` : "";
 const index = `# Engineering notes
 
 Practical notes from building enterprise web platforms and AI-powered products with **Angular**, **React** and **Node.js** — written by [Hesham Gamal](https://hesham-gamal.com), Senior Software Engineer.
 
 Each note was first published on [LinkedIn](${LINKEDIN_ACTIVITY}); this repository keeps the full text, the visuals and the sources in one searchable place. New notes are added automatically when a post goes live.
+${tipsBlock}
+## Articles
 
 | Date | Note | Topic | |
 |---|---|---|---|
@@ -100,35 +174,43 @@ Follow along on [LinkedIn](${LINKEDIN_ACTIVITY}) · [hesham-gamal.com](https://h
 writeFileSync(join(NOTES, "README.md"), index, "utf8");
 log(`engineering-notes: ${posts.length} note(s) written`);
 
-// ---------- 2) profile README latest posts block
+// ---------- 2) profile README: latest articles + latest Quick Bytes
 const profileReadme = join(PROFILE, "README.md");
 if (existsSync(profileReadme)) {
-  const START = "<!-- linkedin-posts:start -->", END = "<!-- linkedin-posts:end -->";
   let md = readFileSync(profileReadme, "utf8");
-  const i = md.indexOf(START), j = md.indexOf(END);
-  if (i >= 0 && j > i) {
-    const list = posts.slice(0, 5).map((p) =>
-      `- [${p.title}](https://github.com/hesham-gamal/engineering-notes/blob/main/notes/${p.dirName}/README.md) — ${fmt(p.date)} · [LinkedIn](${p.url})`).join("\n");
-    md = md.slice(0, i) + `${START}\n${list}\n${END}` + md.slice(j + END.length);
-    writeFileSync(profileReadme, md, "utf8");
-    log("profile README: latest posts updated");
-  }
+  const replaceBlock = (START, END, body) => {
+    const i = md.indexOf(START), j = md.indexOf(END);
+    if (i < 0 || j < i) return false;
+    md = md.slice(0, i) + `${START}\n${body}\n${END}` + md.slice(j + END.length);
+    return true;
+  };
+  replaceBlock("<!-- linkedin-posts:start -->", "<!-- linkedin-posts:end -->", posts.slice(0, 5).map((p) =>
+    `- [${p.title}](${GH}/notes/${p.dirName}/README.md) — ${fmt(p.date)} · [LinkedIn](${p.url})`).join("\n"));
+  const qbBody = tips.length
+    ? `<table>\n<tr>\n${tips.slice(0, 4).map((t) => `<td align="center" valign="top" width="25%"><a href="${GH}/quick-bytes/${t.dirName}/README.md"><img src="https://raw.githubusercontent.com/hesham-gamal/engineering-notes/main/quick-bytes/${t.dirName}/image.jpg" alt="Quick Byte #${t.num}: ${t.title.replace(/"/g, "&quot;")}" width="170"></a><br><sub><b>#${t.num}</b> ${t.title}</sub></td>`).join("\n")}\n</tr>\n</table>\n\n[All Quick Bytes →](https://github.com/hesham-gamal/engineering-notes/tree/main/quick-bytes)`
+    : "_A new visual tip every morning — starting soon._";
+  replaceBlock("<!-- quick-bytes:start -->", "<!-- quick-bytes:end -->", qbBody);
+  writeFileSync(profileReadme, md, "utf8");
+  log("profile README: latest posts and quick bytes updated");
 }
 
 // ---------- 3) commit + push whatever changed
 function commitPush(repo, paths, message) {
   if (!existsSync(join(repo, ".git"))) { log(`skip ${basename(repo)}: not a git repo`); return; }
   const git = (...a) => execFileSync("git", ["-C", repo, ...a], { encoding: "utf8" }).trim();
+  paths = paths.filter((p) => existsSync(join(repo, p)));
   git("add", "--", ...paths);
   if (!git("status", "--porcelain", "--", ...paths)) { log(`${basename(repo)}: no changes`); return; }
   git("commit", "-q", "-m", message);
   if (PUSH) { git("push", "-q"); log(`${basename(repo)}: committed and pushed`); }
   else log(`${basename(repo)}: committed (not pushed, --no-push)`);
 }
-const latest = posts[0] ? `${posts[0].title}` : "LinkedIn posts";
+const newest = all[0];
+const latest = newest ? (newest.isTip ? `Quick Byte #${newest.num}: ${newest.title}` : newest.title) : "LinkedIn posts";
 let failed = false;
+if (DRY) { log("dry run: nothing committed"); process.exit(0); }
 for (const [repo, paths, msg] of [
-  [NOTES, ["README.md", "notes"], `Notes: sync published LinkedIn posts (latest: ${latest})`],
+  [NOTES, ["README.md", "notes", "quick-bytes"], `Notes: sync published LinkedIn posts (latest: ${latest})`],
   [PROFILE, ["README.md"], `Profile: latest posts (${latest})`],
   [SITE, ["index.html", "assets/images/posts"], `Insights: sync LinkedIn posts (latest: ${latest})`],
 ]) {
