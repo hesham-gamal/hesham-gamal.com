@@ -1041,12 +1041,60 @@ a.work-card:hover, button.work-card:hover { border-color: var(--line-2); transfo
 }
 
 /* ---------- Footer ---------- */
-.site-footer { border-top: 1px solid var(--line); background: #fff; padding-block: 1.75rem calc(1.75rem + env(safe-area-inset-bottom)); color: var(--text-3); font-size: var(--fs-sm); }
-.footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
-.footer-brand { display: inline-flex; align-items: center; gap: 0.6rem; }
-.footer-mark { width: 26px; height: 26px; border-radius: 7px; }
-.footer-links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
-.footer-links a:hover { color: var(--accent); }
+/* less empty space between the contact card and the footer */
+.section.contact { padding-bottom: clamp(2.5rem, 1.8rem + 2.4vw, 4rem); }
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: #fff;
+  padding-block: clamp(2rem, 1.6rem + 1.4vw, 2.75rem) calc(1.15rem + env(safe-area-inset-bottom));
+  color: var(--text-3);
+  font-size: var(--fs-sm);
+}
+.footer-top { display: grid; gap: 1.5rem; align-items: center; }
+.footer-logo { display: inline-flex; align-items: center; gap: 0.65rem; font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; letter-spacing: -0.01em; color: var(--text); }
+.footer-mark { width: 34px; height: 34px; border-radius: 9px; flex: none; }
+.footer-tag { margin-top: 0.4rem; color: var(--text-3); }
+.footer-nav { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; }
+.footer-nav a { color: var(--text-2); font-weight: 500; transition: color 0.2s; }
+.footer-nav a:hover { color: var(--accent); }
+.footer-social { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+.footer-social a {
+  --brand: var(--accent);
+  display: grid; place-items: center;
+  width: 42px; height: 42px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text-2);
+  transition: transform 0.25s var(--ease-out), background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.25s;
+}
+.footer-social a .icon { width: 19px; height: 19px; }
+.footer-social a:hover, .footer-social a:focus-visible { background: var(--brand); border-color: var(--brand); color: #fff; transform: translateY(-2px); box-shadow: 0 10px 22px -12px var(--brand); }
+.footer-social a[data-brand="linkedin"] { --brand: #0a66c2; }
+.footer-social a[data-brand="github"] { --brand: #24292f; }
+.footer-social a[data-brand="youtube"] { --brand: #ff0033; }
+.footer-social a[data-brand="facebook"] { --brand: #1877f2; }
+.footer-social a[data-brand="whatsapp"] { --brand: #25d366; }
+.footer-bottom {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.4rem 1.5rem;
+  margin-top: 1.6rem; padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-xs);
+}
+.footer-bottom a { color: var(--text-2); font-weight: 600; }
+.footer-bottom a:hover { color: var(--accent); }
+@media (min-width: 960px) {
+  .footer-top { grid-template-columns: auto 1fr auto; gap: 2.5rem; }
+  .footer-nav { justify-content: center; }
+  .footer-bottom { padding-right: 3.75rem; } /* keep clear of the back-to-top button */
+}
+@media (max-width: 959px) {
+  .footer-top, .footer-bottom { justify-items: center; justify-content: center; text-align: center; }
+  .footer-nav, .footer-social { justify-content: center; }
+  .footer-bottom { flex-direction: column; padding-bottom: 3.5rem; }
+}
 
 /* ---------- Floating controls ---------- */
 .to-top {
@@ -1230,6 +1278,7 @@ a.work-card:hover, button.work-card:hover { border-color: var(--line-2); transfo
 
 /* footer & floating controls */
 [data-theme="dark"] .site-footer { background: var(--bg-2); }
+[data-theme="dark"] .footer-social a[data-brand="github"] { --brand: #57606a; }
 [data-theme="dark"] .to-top { background: var(--surface); }
 [data-theme="dark"] .toast { background: var(--surface-3); color: var(--text); }
 [data-theme="dark"] .contact-card .btn-primary { background: #fff; color: var(--navy); }
