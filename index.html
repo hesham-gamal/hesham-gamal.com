@@ -358,7 +358,7 @@
           <li><a class="nav-link" href="#case-studies">Case Studies</a></li>
           <li><a class="nav-link" href="#work">Work</a></li>
           <li><a class="nav-link" href="#insights">Insights</a></li>
-          <li data-qb-nav hidden><a class="nav-link" href="#quick-bytes">Quick Bytes</a></li>
+          <li data-qb-nav><a class="nav-link" href="#quick-bytes">Quick Bytes</a></li>
           <li><a class="nav-link" href="#contact">Contact</a></li>
           <li class="nav-indicator" aria-hidden="true" data-nav-indicator></li>
         </ul>
@@ -391,7 +391,7 @@
           <li><a href="#case-studies"><span>04</span>Case Studies</a></li>
           <li><a href="#work"><span>05</span>Selected Work</a></li>
           <li><a href="#insights"><span>06</span>Insights</a></li>
-          <li data-qb-nav hidden><a href="#quick-bytes"><span>07</span>Quick Bytes</a></li>
+          <li data-qb-nav><a href="#quick-bytes"><span>07</span>Quick Bytes</a></li>
           <li><a href="#contact"><span>08</span>Contact</a></li>
         </ul>
       </nav>
@@ -1145,7 +1145,7 @@
     </section>
 
     <!-- ============ Quick Bytes (daily visual tips, synced from LinkedIn) ============ -->
-    <section class="section quick-bytes" id="quick-bytes" aria-labelledby="qb-title" hidden>
+    <section class="section quick-bytes" id="quick-bytes" aria-labelledby="qb-title">
       <div class="container">
         <div class="section-head section-head-row">
           <div>
@@ -1162,7 +1162,15 @@
         </div>
         <ul class="qb-grid reveal" aria-label="Latest Quick Byte tips">
             <!-- quick-bytes:start -->
-
+            <li class="qb-card">
+              <a class="qb-link" href="https://www.linkedin.com/feed/update/urn:li:share:7534179701615927296/" target="_blank" rel="noopener" aria-label="Quick Byte #01: Slow system? Add a server? — view on LinkedIn (opens in a new tab)">
+                <span class="qb-media"><img src="assets/images/posts/qb01-add-a-server.jpg" alt="Two architecture diagrams. Top, in green: users, a load balancer and three stateless app servers in front of a database that has headroom; the bottleneck is the app tier, so adding servers helps. Bottom, in red: the same setup with five app servers all hitting one shared database, the chokepoint; adding servers adds pressure. Takeaway: find where the request spends its time first, then decide what to scale." width="540" height="675" loading="lazy" decoding="async" /></span>
+                <span class="qb-body">
+                  <span class="qb-meta"><span class="qb-num">#01</span><span class="qb-tag">Architecture</span><time datetime="2026-12-03">Dec 3, 2026</time></span>
+                  <span class="qb-title">Slow system? Add a server?</span>
+                </span>
+              </a>
+            </li>
             <!-- quick-bytes:end -->
         </ul>
       </div>
