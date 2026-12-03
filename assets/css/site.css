@@ -1041,6 +1041,12 @@ a.work-card:hover, button.work-card:hover { border-color: var(--line-2); transfo
 }
 
 /* ---------- Footer ---------- */
+/* social icons on the blue contact card */
+.contact-list .social-icons li { display: block; padding: 0; border: 0; }
+.contact-v .social-icons a:hover { text-decoration: none; }
+.contact-card .social-icons a { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.28); color: #fff; }
+.contact-card .social-icons a:hover, .contact-card .social-icons a:focus-visible { background: #fff; border-color: #fff; color: var(--brand); box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.5); }
+
 /* less empty space between the contact card and the footer */
 .section.contact { padding-bottom: clamp(2.5rem, 1.8rem + 2.4vw, 4rem); }
 
@@ -1058,8 +1064,9 @@ a.work-card:hover, button.work-card:hover { border-color: var(--line-2); transfo
 .footer-nav { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; }
 .footer-nav a { color: var(--text-2); font-weight: 500; transition: color 0.2s; }
 .footer-nav a:hover { color: var(--accent); }
-.footer-social { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
-.footer-social a {
+/* shared social icon buttons (footer + contact card) */
+.social-icons { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+.social-icons a {
   --brand: var(--accent);
   display: grid; place-items: center;
   width: 42px; height: 42px;
@@ -1069,13 +1076,13 @@ a.work-card:hover, button.work-card:hover { border-color: var(--line-2); transfo
   color: var(--text-2);
   transition: transform 0.25s var(--ease-out), background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.25s;
 }
-.footer-social a .icon { width: 19px; height: 19px; }
-.footer-social a:hover, .footer-social a:focus-visible { background: var(--brand); border-color: var(--brand); color: #fff; transform: translateY(-2px); box-shadow: 0 10px 22px -12px var(--brand); }
-.footer-social a[data-brand="linkedin"] { --brand: #0a66c2; }
-.footer-social a[data-brand="github"] { --brand: #24292f; }
-.footer-social a[data-brand="youtube"] { --brand: #ff0033; }
-.footer-social a[data-brand="facebook"] { --brand: #1877f2; }
-.footer-social a[data-brand="whatsapp"] { --brand: #25d366; }
+.social-icons a .icon { width: 19px; height: 19px; }
+.social-icons a:hover, .social-icons a:focus-visible { background: var(--brand); border-color: var(--brand); color: #fff; transform: translateY(-2px); box-shadow: 0 10px 22px -12px var(--brand); }
+.social-icons a[data-brand="linkedin"] { --brand: #0a66c2; }
+.social-icons a[data-brand="github"] { --brand: #24292f; }
+.social-icons a[data-brand="youtube"] { --brand: #ff0033; }
+.social-icons a[data-brand="facebook"] { --brand: #1877f2; }
+.social-icons a[data-brand="whatsapp"] { --brand: #25d366; }
 .footer-bottom {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: 0.4rem 1.5rem;
@@ -1278,7 +1285,7 @@ a.work-card:hover, button.work-card:hover { border-color: var(--line-2); transfo
 
 /* footer & floating controls */
 [data-theme="dark"] .site-footer { background: var(--bg-2); }
-[data-theme="dark"] .footer-social a[data-brand="github"] { --brand: #57606a; }
+[data-theme="dark"] .social-icons a[data-brand="github"] { --brand: #57606a; }
 [data-theme="dark"] .to-top { background: var(--surface); }
 [data-theme="dark"] .toast { background: var(--surface-3); color: var(--text); }
 [data-theme="dark"] .contact-card .btn-primary { background: #fff; color: var(--navy); }
