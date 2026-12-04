@@ -81,7 +81,8 @@ const entries = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, e]) => 
 const videos = [];
 for (const v of entries) {
   if (videos.length >= MAX) break;
-  if (/quick byte/i.test(v.title) || (await isShort(v.id))) continue;
+  // Shorts and the channel trailer ("Welcome — ...") are not Deep Dives
+  if (/quick byte|^welcome\b|trailer/i.test(v.title) || (await isShort(v.id))) continue;
   const m = v.title.match(/^#\s*(\d+)\s*[-–—:]\s*(.+)$/);
   const num = m ? m[1].padStart(2, "0") : "";
   const title = m ? m[2] : v.title;
