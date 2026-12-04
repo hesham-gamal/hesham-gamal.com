@@ -13,7 +13,7 @@ Hand-built with plain HTML, CSS and vanilla JavaScript: no framework, no build s
 - **SEO & sharing** — Schema.org `Person`, `ProfilePage` and `ItemList` structured data, Open Graph / X cards, sitemap with images, canonical URL and clean redirects in `.htaccess`.
 - **Performance** — optimized JPEG assets with explicit dimensions (no layout shift), lazy loading, a preloaded hero image, gzip and long-lived caching.
 - **Analytics** — Google Analytics 4 that only loads on the live domain, with events for CV downloads, contact clicks, case-study opens and filters.
-- **LinkedIn posts slider + Quick Bytes** — `tools/sync-linkedin-posts.mjs` reads my LinkedIn content engine's publish log and writes the latest articles into the Insights slider, and the daily Quick Byte tips into their own image grid, as static HTML (so search engines can read them); `tools/deploy-insights.ps1` uploads the result over encrypted FTP and verifies it is live. `tools/sync-github.mjs` mirrors both to [engineering-notes](https://github.com/hesham-gamal/engineering-notes). All of it runs automatically after each scheduled post.
+- **LinkedIn posts slider + Quick Bytes** — `tools/sync-linkedin-posts.mjs` reads my LinkedIn content engine's publish log and writes the latest articles into the Insights slider, and the daily Quick Byte tips into their own image grid, as static HTML (so search engines can read them); `tools/deploy.mjs` uploads the result over encrypted FTP and verifies it is live. `tools/sync-github.mjs` mirrors both to [engineering-notes](https://github.com/hesham-gamal/engineering-notes). All of it runs automatically after each scheduled post.
 
 ## Structure
 

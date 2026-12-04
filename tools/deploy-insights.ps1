@@ -1,3 +1,4 @@
+# Fallback only: tools/deploy.mjs (Node) is the main uploader now.
 # Uploads the LinkedIn slider (index.html + assets/images/posts/*.jpg) to hesham-gamal.com over FTP.
 # Called automatically after each LinkedIn publish (G:\linkedin\engine\scripts\run-scheduled.ps1),
 # or run by hand:
