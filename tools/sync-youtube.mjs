@@ -103,7 +103,8 @@ const S = "<!-- youtube:start -->", E = "<!-- youtube:end -->";
 const i = html.indexOf(S), j = html.indexOf(E);
 if (i < 0 || j < i) { console.error("youtube markers not found in index.html"); process.exit(1); }
 if (!videos.length) { console.log("No long videos in the feed yet; section left unchanged."); process.exit(0); }
-html = html.slice(0, i) + `${S}\n${videos.map(card).join("\n")}\n            ${E}` + html.slice(j + E.length);
+const nl = html.includes("\r\n") ? "\r\n" : "\n"; // keep the file's own line endings
+html = html.slice(0, i) + `${S}\n${videos.map(card).join("\n")}\n            ${E}`.replace(/\n/g, nl) + html.slice(j + E.length);
 writeFileSync(indexPath, html, "utf8");
 console.log(`Synced ${videos.length} YouTube video(s) into index.html:`);
 for (const v of videos) console.log(`  ${v.published.slice(0, 10)}  ${v.num ? "#" + v.num + " " : ""}${v.title}`);
