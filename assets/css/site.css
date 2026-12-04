@@ -856,17 +856,12 @@ strong { color: var(--text); font-weight: 600; }
 .case-dialog-visual .client-logo { width: min(46%, 340px); }
 .case-visual svg, .work-thumb-viz svg, .case-dialog-visual svg { opacity: 0.85; }
 
+/* Six equal cards: 1 column on phones, 2 on tablets, 3 per row (two rows) on desktop */
 @media (min-width: 720px) {
-  .case-grid { grid-template-columns: repeat(2, 1fr); }
-  .case-card-lg { grid-column: span 2; display: grid; grid-template-columns: 1.15fr 1fr; }
-  .case-card-lg .case-visual { aspect-ratio: auto; min-height: 290px; border-bottom: 0; border-right: 1px solid var(--line); }
-  .case-card-lg .case-body { justify-content: center; padding: 2.1rem; }
-  .case-card-lg h3 { font-size: clamp(1.35rem, 1.2rem + 0.8vw, 1.8rem); }
+  .case-grid { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
 }
-@media (min-width: 1080px) {
-  .case-grid { grid-template-columns: repeat(4, 1fr); }
-  .case-card { grid-column: span 2; }
-  .case-card-lg { grid-column: span 4; }
+@media (min-width: 1024px) {
+  .case-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
 /* Case dialog */
