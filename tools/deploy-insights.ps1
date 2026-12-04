@@ -74,8 +74,10 @@ try {
     $toUpload = @($Files | ForEach-Object { Get-Item (Join-Path $site ($_ -replace '/', '\')) })
   } else {
     $toUpload = @(Get-Item (Join-Path $site 'index.html'))
-    $postsDir = Join-Path $site 'assets\images\posts'
-    if (Test-Path $postsDir) { $toUpload += Get-ChildItem $postsDir -Filter '*.jpg' }
+    foreach ($dir in @('assets\images\posts', 'assets\images\youtube')) {
+      $full = Join-Path $site $dir
+      if (Test-Path $full) { $toUpload += Get-ChildItem $full -Filter '*.jpg' }
+    }
   }
 
   $failed = 0
