@@ -3,14 +3,14 @@
  * Sync published LinkedIn posts into the portfolio: articles go to the "Insights" slider,
  * Quick Byte tips (meta.series === "quick-byte") go to the "Quick Bytes" grid.
  *
- * Reads the LinkedIn content engine's publish log (G:\linkedin\content\published.jsonl),
+ * Reads the LinkedIn content engine's publish log (G:\my brand\linkedin\content\published.jsonl),
  * takes each post's topic, first paragraph, image and LinkedIn URL, and writes:
  *   - assets/images/posts/<folder>.jpg   (540x675, resized from the post image)
  *   - the slider cards in index.html     (between the linkedin-posts:start/end markers)
  *
  * Usage (from the site folder):
  *   node tools/sync-linkedin-posts.mjs
- *   node tools/sync-linkedin-posts.mjs --content "G:\linkedin\content" --max 12
+ *   node tools/sync-linkedin-posts.mjs --content "G:\my brand\linkedin\content" --max 12
  *
  * The cards are written as static HTML so search engines can read them.
  * Windows only for image resizing (uses PowerShell + System.Drawing; no npm packages).
@@ -26,7 +26,7 @@ const arg = (name, fallback) => {
   const i = args.indexOf(`--${name}`);
   return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
 };
-const CONTENT = resolve(arg("content", "G:\\linkedin\\content"));
+const CONTENT = resolve(arg("content", "G:\\my brand\\linkedin\\content"));
 const MAX = Number(arg("max", "12"));
 const TIPS_MAX = Number(arg("tips", "8"));
 

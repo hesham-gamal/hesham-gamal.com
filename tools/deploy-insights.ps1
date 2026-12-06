@@ -1,8 +1,8 @@
 # Fallback only: tools/deploy.mjs (Node) is the main uploader now.
 # Uploads the LinkedIn slider (index.html + assets/images/posts/*.jpg) to hesham-gamal.com over FTP.
-# Called automatically after each LinkedIn publish (G:\linkedin\engine\scripts\run-scheduled.ps1),
+# Called automatically after each LinkedIn publish (G:\my brand\linkedin\engine\scripts\run-scheduled.ps1),
 # or run by hand:
-#     powershell -ExecutionPolicy Bypass -File G:\hesham-gamal.com\tools\deploy-insights.ps1
+#     powershell -ExecutionPolicy Bypass -File G:\my brand\hesham-gamal.com\tools\deploy-insights.ps1
 #     ... -Test    check the connection and the live site, upload nothing
 #     ... -Force   upload even if the live site does not look like the new design yet
 # Credentials come from tools\ftp-setup.ps1 (encrypted per Windows user). Uses curl.exe built into Windows.

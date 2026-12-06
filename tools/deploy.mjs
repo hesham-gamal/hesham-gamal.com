@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Uploads the site's auto-updated files to hesham-gamal.com over encrypted FTP (Node port of deploy-insights.ps1).
- * Called after each LinkedIn publish (G:\linkedin\engine\scripts\run-scheduled.mjs), or by hand:
+ * Called after each LinkedIn publish (G:\my brand\linkedin\engine\scripts\run-scheduled.mjs), or by hand:
  *   node tools/deploy.mjs                      index.html + site.css + assets/images/{posts,youtube}/*.jpg
  *   node tools/deploy.mjs --files a,b          exactly these site files (paths relative to the site folder)
  *   node tools/deploy.mjs --test               check the FTP connection and the live site, upload nothing

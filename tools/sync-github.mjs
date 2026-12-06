@@ -10,7 +10,7 @@
  *
  * Then commits and pushes each repo that changed (git uses the GitHub CLI credential helper).
  *
- * Usage:  node tools/sync-github.mjs [--no-push | --dry] [--content G:\linkedin\content] [--profiles G:\github-profile]
+ * Usage:  node tools/sync-github.mjs [--no-push | --dry] [--content G:\my brand\linkedin\content] [--profiles G:\my brand\github]
  * Run it after tools/sync-linkedin-posts.mjs (it reuses the resized post images from the site).
  */
 import { readFileSync, writeFileSync, existsSync, mkdirSync, copyFileSync, readdirSync } from "node:fs";
@@ -23,8 +23,8 @@ const args = process.argv.slice(2);
 const arg = (n, d) => { const i = args.indexOf(`--${n}`); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
 const PUSH = !args.includes("--no-push");
 const DRY = args.includes("--dry"); // write files only: no commits, no pushes (for previews)
-const CONTENT = resolve(arg("content", "G:\\linkedin\\content"));
-const PROFILE_ROOT = resolve(arg("profiles", "G:\\github-profile"));
+const CONTENT = resolve(arg("content", "G:\\my brand\\linkedin\\content"));
+const PROFILE_ROOT = resolve(arg("profiles", "G:\\my brand\\github"));
 const NOTES = join(PROFILE_ROOT, "engineering-notes");
 const PROFILE = join(PROFILE_ROOT, "hesham-gamal");
 const LINKEDIN_ACTIVITY = "https://www.linkedin.com/in/hesham-gamal-883905427/recent-activity/all/";
