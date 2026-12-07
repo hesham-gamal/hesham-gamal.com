@@ -341,9 +341,9 @@
     moveIndicator($(".nav-link.is-active"));
   });
 
-  /* ---------- Insights slider (scroll-snap + buttons + drag) ---------- */
-  const slider = $("[data-slider]");
-  const sTrack = slider && $("[data-slider-track]", slider);
+  /* ---------- Post sliders: LinkedIn + Facebook (scroll-snap + buttons + drag) ---------- */
+  document.querySelectorAll("[data-slider]").forEach((slider) => {
+  const sTrack = $("[data-slider-track]", slider);
   if (sTrack) {
     const prev = $("[data-slider-prev]", slider);
     const next = $("[data-slider-next]", slider);
@@ -388,6 +388,7 @@
     sTrack.addEventListener("dragstart", (e) => e.preventDefault());
     update();
   }
+  });
 
   /* ---------- Analytics events (GA4) ----------
      Sends nothing unless a real Measurement ID is set in index.html (window.gtag exists). */

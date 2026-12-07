@@ -35,6 +35,7 @@ const fmt = (iso) => new Date(iso).toLocaleDateString("en-US", { year: "numeric"
 const log = (m) => console.log(`[github] ${m}`);
 
 // ---------- read published posts (newest first, one per folder)
+const postDir = (folder) => [join(CONTENT, "..", "posts", folder), join(CONTENT, "..", "published", folder)].find((d) => existsSync(join(d, "post.txt"))) || join(CONTENT, "..", "posts", folder);
 const logPath = join(CONTENT, "published.jsonl");
 if (!existsSync(logPath)) { console.error(`Publish log not found: ${logPath}`); process.exit(1); }
 const seen = new Set();
@@ -43,7 +44,7 @@ let posts = readFileSync(logPath, "utf8").split(/\r?\n/).filter(Boolean).map((l)
   .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
   .flatMap((e) => {
     const folder = basename(e.source.replace(/\\/g, "/"));
-    const dir = join(CONTENT, "posts", folder);
+    const dir = postDir(folder);
     if (seen.has(folder) || !existsSync(join(dir, "post.txt"))) return [];
     seen.add(folder);
     const meta = existsSync(join(dir, "meta.json")) ? JSON.parse(readFileSync(join(dir, "meta.json"), "utf8")) : {};
@@ -56,8 +57,11 @@ let posts = readFileSync(logPath, "utf8").split(/\r?\n/).filter(Boolean).map((l)
       dirName: isTip ? `${num}-${slug.replace(/^qb\d+-/, "")}` : `${date}-${slug}`,
       title: isTip ? (meta.title || (meta.topic || slug).replace(/^Quick Byte:\s*/i, "")) : (meta.topic || slug.replace(/-/g, " ")),
       tag: PILLARS[(meta.pillar || "").toLowerCase()] || "Engineering",
+      // Since 2026-12-07 posts are links only (the image carries the content): the page is the image + the LinkedIn
+      // link, no text; the tag comes from the original caption (post.full.txt). Older posts keep their text.
+      tagText: readFileSync(join(dir, existsSync(join(dir, "post.full.txt")) ? "post.full.txt" : "post.txt"), "utf8"),
       // LinkedIn-style bullets (→ / •) become Markdown list items so they don't merge into one paragraph
-      text: readFileSync(join(dir, "post.txt"), "utf8").replace(/\r\n/g, "\n").trim()
+      text: /^▶ YouTube:/.test(readFileSync(join(dir, "post.txt"), "utf8").trim()) ? "" : readFileSync(join(dir, "post.txt"), "utf8").replace(/\r\n/g, "\n").trim()
         .replace(/^[ \t]*[→•▪◦]\s*/gm, "- "),
       alt: existsSync(join(dir, "alt.txt")) ? readFileSync(join(dir, "alt.txt"), "utf8").trim() : (meta.topic || slug),
       sources: (meta.sources || []).map((s) => (String(s).match(/https?:\/\/\S+/) || [])[0]).filter(Boolean),
@@ -67,7 +71,7 @@ let posts = readFileSync(logPath, "utf8").split(/\r?\n/).filter(Boolean).map((l)
 const all = posts;
 const HASHTAG_TAGS = [["#angular", "Angular"], ["#react", "React"], ["#nodejs", "Node.js"], ["#ai", "AI"]];
 for (const p of all) {
-  const tags = (p.text.match(/#\w+/g) || []).map((t) => t.toLowerCase());
+  const tags = (p.tagText.match(/#\w+/g) || []).map((t) => t.toLowerCase());
   p.tipTag = (HASHTAG_TAGS.find(([h]) => tags.includes(h)) || [null, p.tag === "Node.js" ? "Backend" : p.tag])[1];
 }
 const tips = all.filter((p) => p.isTip); // Quick Byte series -> quick-bytes/ gallery
@@ -127,7 +131,7 @@ ${hasImg ? `<img src="image.jpg" alt="${t.alt.replace(/"/g, "&quot;")}" width="5
 
 One idea, one picture — short visual tips and comparisons on **Angular**, **React**, **Node.js**, **AI** and **architecture**, by [Hesham Gamal](https://hesham-gamal.com).
 
-A new one is posted on [LinkedIn](${LINKEDIN_ACTIVITY}) every morning and added here automatically — also on [YouTube Shorts](https://www.youtube.com/@hesham-gamal/shorts).
+A new one is posted on [LinkedIn](${LINKEDIN_ACTIVITY}) every morning and added here automatically — and in Arabic on my [Facebook Page](https://www.facebook.com/heshamgamaldev).
 
 <table>
 ${rowsQ.join("\n")}
@@ -212,8 +216,8 @@ if (DRY) { log("dry run: nothing committed"); process.exit(0); }
 for (const [repo, paths, msg] of [
   [NOTES, ["README.md", "notes", "quick-bytes"], `Notes: sync published LinkedIn posts (latest: ${latest})`],
   [PROFILE, ["README.md"], `Profile: latest posts (${latest})`],
-  [SITE, ["index.html", "assets/images/posts", "assets/images/youtube"], `Insights: sync LinkedIn posts (latest: ${latest})`],
+  [SITE, ["index.html", "assets/images/posts", "assets/images/youtube", "assets/images/facebook"], `Insights: sync LinkedIn posts (latest: ${latest})`],
 ]) {
-  try { commitPush(repo, paths, msg); } catch (e) { failed = true; log(`${basename(repo)}: ${e.message.split("\n")[0]}`); }
+  try { commitPush(repo, paths.filter((p) => existsSync(join(repo, p))), msg); } catch (e) { failed = true; log(`${basename(repo)}: ${e.message.split("\n")[0]}`); }
 }
 process.exit(failed ? 2 : 0);

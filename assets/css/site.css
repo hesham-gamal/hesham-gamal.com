@@ -1508,3 +1508,7 @@ a.work-card:hover, button.work-card:hover { transform: translateY(-4px); box-sha
 .slider.is-static .slider-track { cursor: default; }
 
 [data-theme="dark"] .post-tag { color: #93c5fd; }
+
+/* Facebook Page section (Arabic posts) + old #insights / #quick-bytes links land on the LinkedIn section */
+.anchor-alias { position: absolute; display: block; width: 0; height: 0; overflow: hidden; }
+.post-card-ar .post-title, .post-card-cta .post-title[lang="ar"] { font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif; text-align: right; line-height: 1.5; }

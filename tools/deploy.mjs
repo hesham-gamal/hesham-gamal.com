@@ -86,7 +86,7 @@ try {
     else {
       // the page and its stylesheet always travel together (a new section needs both)
       files = ["index.html", "assets/css/site.css"];
-      for (const dir of ["assets/images/posts", "assets/images/youtube"]) {
+      for (const dir of ["assets/images/posts", "assets/images/youtube", "assets/images/facebook"]) {
         const full = join(SITE, dir);
         if (existsSync(full)) files.push(...readdirSync(full).filter((n) => /\.jpg$/i.test(n)).map((n) => `${dir}/${n}`));
       }

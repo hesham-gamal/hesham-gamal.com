@@ -130,6 +130,7 @@ const tipTag = (text, fallback) => {
   return fallback;
 };
 
+const postDir = (folder) => [join(CONTENT, "..", "posts", folder), join(CONTENT, "..", "published", folder)].find((d) => existsSync(join(d, "post.txt"))) || join(CONTENT, "..", "posts", folder);
 // newest first, one card per post folder
 const seen = new Set();
 const posts = []; // long-form articles -> Insights slider
@@ -138,10 +139,14 @@ for (const e of entries.sort((a, b) => new Date(b.publishedAt) - new Date(a.publ
   const folder = basename(e.source.replace(/\\/g, "/"));
   if (seen.has(folder)) continue;
   seen.add(folder);
-  const dir = join(CONTENT, "posts", folder);
+  const dir = postDir(folder);
   if (!existsSync(join(dir, "post.txt"))) continue;
   const meta = existsSync(join(dir, "meta.json")) ? JSON.parse(readFileSync(join(dir, "meta.json"), "utf8")) : {};
   const text = readFileSync(join(dir, "post.txt"), "utf8");
+  // Since 2026-12-07 posts are links only (the image carries the content): no excerpt on the site; the tag comes
+  // from the original caption kept in post.full.txt.
+  const linksOnly = /^▶ YouTube:/.test(text.trim());
+  const fullText = existsSync(join(dir, "post.full.txt")) ? readFileSync(join(dir, "post.full.txt"), "utf8") : text;
   const alt = existsSync(join(dir, "alt.txt")) ? readFileSync(join(dir, "alt.txt"), "utf8").trim() : meta.topic || folder;
   const title = meta.topic || folder.replace(/^\d+-/, "").replace(/-/g, " ");
   const tag = PILLARS[(meta.pillar || "").toLowerCase()] || "Engineering";
@@ -158,19 +163,33 @@ for (const e of entries.sort((a, b) => new Date(b.publishedAt) - new Date(a.publ
     date: e.publishedAt,
     title,
     tag,
-    excerpt: excerpt(text),
+    excerpt: linksOnly ? "" : excerpt(text),
     alt: hasOwnImage ? alt : `Title card: ${title}`,
     image: `assets/images/posts/${folder}.jpg`,
   };
   if (meta.series === "quick-byte") {
-    tips.push({ ...item, num: meta.num, title: meta.title || title.replace(/^Quick Byte:\s*/i, ""), tag: tipTag(text, meta.pillar === "backend" ? "Backend" : tag) });
+    tips.push({ ...item, num: meta.num, title: meta.title || title.replace(/^Quick Byte:\s*/i, ""), tag: tipTag(fullText, meta.pillar === "backend" ? "Backend" : tag) });
   } else {
     posts.push(item);
   }
-  if (posts.length >= MAX && tips.length >= TIPS_MAX) break;
 }
-posts.splice(MAX);
-tips.splice(TIPS_MAX);
+// Since 2026-12-07 the site has ONE LinkedIn section with every post (articles + tips, newest first) when the
+// quick-bytes markers are gone; older pages keep the separate Insights slider + Quick Bytes grid.
+const indexPath = join(SITE, arg("index", "index.html")); // --index index.next.html for a preview copy
+let html = readFileSync(indexPath, "utf8");
+const QS = "<!-- quick-bytes:start -->";
+const QE = "<!-- quick-bytes:end -->";
+const ONE_SECTION = html.indexOf(QS) < 0;
+if (ONE_SECTION) {
+  const ALL_MAX = Number(arg("all", "200"));
+  posts.push(...tips.map((t) => ({ ...t, title: t.num ? `Quick Byte #${String(t.num).padStart(2, "0")}: ${t.title}` : t.title })));
+  posts.sort((a, b) => new Date(b.date) - new Date(a.date));
+  posts.splice(ALL_MAX);
+  tips.length = 0;
+} else {
+  posts.splice(MAX);
+  tips.splice(TIPS_MAX);
+}
 
 // ---- build static card markup
 const card = (p) => `            <li class="post-card">
@@ -179,14 +198,12 @@ const card = (p) => `            <li class="post-card">
                 <span class="post-body">
                   <span class="post-meta"><span class="post-tag">${esc(p.tag)}</span><time datetime="${p.date.slice(0, 10)}">${fmtDate(p.date)}</time></span>
                   <span class="post-title">${esc(p.title)}</span>
-                  <span class="post-excerpt">${esc(p.excerpt)}</span>
-                  <span class="post-cta">Read on LinkedIn <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+${p.excerpt ? `                  <span class="post-excerpt">${esc(p.excerpt)}</span>
+` : ""}                  <span class="post-cta">Read on LinkedIn <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
                 </span>
               </a>
             </li>`;
 
-const indexPath = join(SITE, "index.html");
-let html = readFileSync(indexPath, "utf8");
 const START = "<!-- linkedin-posts:start -->";
 const END = "<!-- linkedin-posts:end -->";
 const i = html.indexOf(START);
@@ -211,8 +228,6 @@ const tipCard = (t) => {
               </a>
             </li>`;
 };
-const QS = "<!-- quick-bytes:start -->";
-const QE = "<!-- quick-bytes:end -->";
 const qi = html.indexOf(QS);
 const qj = html.indexOf(QE);
 if (qi >= 0 && qj > qi) {
@@ -221,7 +236,7 @@ if (qi >= 0 && qj > qi) {
   html = html
     .replace(/<section class="section quick-bytes" id="quick-bytes" aria-labelledby="qb-title"( hidden)?>/, `<section class="section quick-bytes" id="quick-bytes" aria-labelledby="qb-title"${hide}>`)
     .replace(/<li data-qb-nav( hidden)?>/g, `<li data-qb-nav${hide}>`);
-} else {
+} else if (!ONE_SECTION) {
   console.warn("Quick Bytes markers not found in index.html; skipping the tips grid");
 }
 writeFileSync(indexPath, html, "utf8");
