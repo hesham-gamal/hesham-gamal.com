@@ -277,3 +277,25 @@ body { background: var(--bg); }
 .nb-full { --max: 100%; }
 .nb-full .container { max-width: none; padding-inline: clamp(1rem, 0.4rem + 3vw, 4rem); }
 @media (min-width: 1300px) { .nb-full .container { padding-inline: max(5vw, 5.5rem); } }
+
+/* Work with me: 4 index cards (only these classes, added by tools/notebook-html.mjs) */
+.svc-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(1rem, 0.6rem + 1vw, 1.6rem); grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.svc-card { position: relative; display: flex; flex-direction: column; gap: 0.7rem; padding: 1.5rem 1.4rem 1.3rem; border: 1.5px solid var(--nb-dark); border-radius: 6px;
+  background: #fffaf0; border-top: 6px solid var(--nb-margin);
+  box-shadow: 4px 4px 0 var(--nb-dark); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.svc-card:nth-child(odd) { transform: rotate(-0.6deg); }
+.svc-card:nth-child(even) { transform: rotate(0.5deg); }
+.svc-card:hover { transform: translate(-2px, -2px) rotate(0deg); box-shadow: 6px 6px 0 var(--nb-dark); }
+.svc-card h3 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; }
+.svc-card p { color: var(--text-2); line-height: 1.6; flex: 1; }
+.svc-icon { display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 6px; background: var(--nb-hl); color: var(--nb-dark); border: 1.5px solid var(--nb-dark); }
+.svc-icon .icon { width: 1.2rem; height: 1.2rem; }
+.svc-card .tech-list { margin: 0; }
+.svc-cta { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.3rem; font-weight: 700; color: var(--nb-dark); text-decoration: underline; text-decoration-color: var(--nb-hl); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.svc-cta .icon { width: 1rem; height: 1rem; transition: transform 0.2s ease; }
+.svc-cta:hover .icon { transform: translateX(3px); }
+.svc-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.5rem); }
+[data-theme="dark"] .svc-card { background: #1d1812; border-color: #e9dcc0; box-shadow: 4px 4px 0 #e9dcc0; }
+[data-theme="dark"] .svc-card:hover { box-shadow: 6px 6px 0 #e9dcc0; }
+[data-theme="dark"] .svc-cta { color: #f6ecd2; }
+@media (prefers-reduced-motion: reduce) { .svc-card, .svc-card:hover { transform: none; } }

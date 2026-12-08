@@ -111,8 +111,54 @@ function fullWidth(html) {
   return html.replace("<body>", '<body class="nb-full">');
 }
 
+// 9) "Work with me": 4 services (no prices: ask for a quote) before Contact. Email + WhatsApp only.
+//    Every line is built from what the site already says (Angular/React/Node, the AI archive assistant, RTL, mentoring).
+const SVC = [
+  ["i-code", "Freelance projects", "Angular or React front ends for web apps and portals — a new build, or taking over an existing codebase.", ["Angular", "React", "TypeScript", "Node.js"], "Freelance project"],
+  ["i-tools", "Consulting & code review", "A senior review of your front end: architecture, performance, accessibility and Arabic/English (RTL) interfaces.", ["Architecture", "Performance", "Accessibility", "RTL"], "Consulting / code review"],
+  ["i-ai", "AI features", "Add an AI assistant to your product: chat, document search and answers with sources — like the archive assistant I built for the Riyadh Economic Forum.", ["AI chat", "RAG", "React", "Node.js"], "AI feature"],
+  ["i-layers", "Mentoring", "1:1 sessions for frontend developers: code reviews, Angular & React, and the next step in your career — in Arabic or English.", ["Code review", "Angular", "React", "Career"], "Mentoring"],
+];
+function servicesSection(html) {
+  if (html.includes('id="services"')) return html;
+  const mail = (s) => `mailto:hesham.gamal23192@gmail.com?subject=${encodeURIComponent(s)}`;
+  const cards = SVC.map(([icon, h, p, tags, subj], i) => `
+          <li class="svc-card reveal" style="--i:${i}">
+            <span class="svc-icon"><svg class="icon" aria-hidden="true"><use href="#${icon}"/></svg></span>
+            <h3>${h}</h3>
+            <p>${p}</p>
+            <ul class="tech-list">${tags.map((t) => `<li>${t}</li>`).join("")}</ul>
+            <a class="svc-cta" href="${mail(subj)}">Ask for a quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </li>`).join("");
+  const section = `
+    <!-- ============ Work with me ============ -->
+    <section class="section services" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow reveal"><span>07</span> Work with me</p>
+            <h2 class="section-title reveal" id="services-title">Need a hand with your <span class="text-gradient">product?</span></h2>
+          </div>
+          <p class="section-sub reveal">Besides full-time roles, I take on a small number of freelance, consulting and mentoring requests. No fixed prices — tell me about your project and I’ll reply with a quote.</p>
+        </div>
+        <ul class="svc-grid">${cards}
+        </ul>
+        <div class="svc-actions reveal">
+          <a class="btn btn-primary" href="${mail("Work with me")}"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Email me</a>
+          <a class="btn btn-ghost" href="https://wa.me/201090353855" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> WhatsApp</a>
+        </div>
+      </div>
+    </section>
+`;
+  html = html.replace(/(\n\s*<!-- =+ Contact =+ -->)/, `${section}$1`);
+  html = html.replace('<p class="eyebrow"><span>07</span> Contact</p>', '<p class="eyebrow"><span>08</span> Contact</p>');
+  html = html.replace('<li><a class="nav-link" href="#contact">Contact</a></li>', '<li><a class="nav-link" href="#services">Services</a></li>\n          <li><a class="nav-link" href="#contact">Contact</a></li>');
+  html = html.replace('<li><a href="#contact"><span>07</span>Contact</a></li>', '<li><a href="#services"><span>07</span>Services</a></li>\n          <li><a href="#contact"><span>08</span>Contact</a></li>');
+  return html;
+}
+
 export function notebookHtml(html) {
-  return fullWidth(noTrustStrip(socialLink(glanceAsAbout(compactTimeline(slimFooter(workSlider(youtubeSlider(html))))))));
+  return servicesSection(fullWidth(noTrustStrip(socialLink(glanceAsAbout(compactTimeline(slimFooter(workSlider(youtubeSlider(html)))))))));
 }
 
 if (process.argv.includes("--apply")) {
