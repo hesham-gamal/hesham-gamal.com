@@ -187,7 +187,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@500;600;700;800&display=swap" />
 
   <link rel="stylesheet" href="assets/css/site.css?v=16" />
-  <link rel="stylesheet" href="assets/css/notebook.css?v=2" />
+  <link rel="stylesheet" href="assets/css/notebook.css?v=3" />
 </head>
 
 <body>
@@ -837,63 +837,13 @@
             <h2 class="section-title reveal" id="work-title">Platforms, products &amp; websites</h2>
           </div>
           <div class="work-summary reveal">
-            <span><strong>28</strong> projects</span>
-            <span><strong>6</strong> case studies</span>
-            <span><strong>6</strong> categories</span>
+            <span><strong>22</strong> websites &amp; products</span>
           </div>
         </div>
-
-        <div class="filters reveal" role="group" aria-label="Filter projects by category" data-filters>
-          <button type="button" class="filter is-active" aria-pressed="true" data-filter="all">All</button>
-          <button type="button" class="filter" aria-pressed="false" data-filter="gov">Government Platforms</button>
-          <button type="button" class="filter" aria-pressed="false" data-filter="bank">Banking &amp; Financial Services</button>
-          <button type="button" class="filter" aria-pressed="false" data-filter="enterprise">Enterprise Applications</button>
-          <button type="button" class="filter" aria-pressed="false" data-filter="ai">AI Applications</button>
-          <button type="button" class="filter" aria-pressed="false" data-filter="corporate">Corporate Websites</button>
-          <button type="button" class="filter" aria-pressed="false" data-filter="digital">Digital Experiences</button>
-        </div>
-        <p class="sr-only" aria-live="polite" data-filter-status></p>
       </div>
 
-      <div class="work-stage">
-        <ul class="work-grid" data-work-grid>
-          <!-- Enterprise / gov / banking: open case studies -->
-          <li class="work-item" data-cats="ai enterprise">
-            <button type="button" class="work-card spot" data-case-open="case-ref" aria-haspopup="dialog">
-              <span class="work-chip">AI · Enterprise</span><span class="work-go">Case study <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="work-thumb work-thumb-viz"><span class="ai-badge"><svg class="icon" aria-hidden="true"><use href="#i-ai"/></svg> AI</span><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#viz-ref"/></svg><span class="client-logo"><img src="assets/images/clients/riyadh-chamber.jpg" alt="Riyadh Chamber logo" width="640" height="192" loading="lazy" decoding="async" /></span></span>
-              <span class="work-info"><span class="work-title">Riyadh Economic Forum</span><span class="work-desc">AI assistant · React · Node.js · Case study</span></span>
-            </button>
-          </li>
-          <li class="work-item" data-cats="gov bank enterprise">
-            <button type="button" class="work-card spot" data-case-open="case-sdb" aria-haspopup="dialog">
-              <span class="work-chip">Government</span><span class="work-go">Case study <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="work-thumb work-thumb-viz"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#viz-sdb"/></svg><span class="client-logo"><img src="assets/images/clients/sdb.jpg" alt="Social Development Bank logo" width="640" height="192" loading="lazy" decoding="async" /></span></span>
-              <span class="work-info"><span class="work-title">Social Development Bank</span><span class="work-desc">24+ national e‑services · Case study</span></span>
-            </button>
-          </li>
-          <li class="work-item" data-cats="bank enterprise">
-            <button type="button" class="work-card spot" data-case-open="case-riyad" aria-haspopup="dialog">
-              <span class="work-chip">Banking</span><span class="work-go">Case study <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="work-thumb work-thumb-viz"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#viz-riyad"/></svg><span class="client-logo"><img src="assets/images/clients/riyadh-bank.jpg" alt="Riyad Bank logo" width="640" height="192" loading="lazy" decoding="async" /></span></span>
-              <span class="work-info"><span class="work-title">Riyad Bank</span><span class="work-desc">Digital financing journeys · Case study</span></span>
-            </button>
-          </li>
-          <li class="work-item" data-cats="gov enterprise">
-            <button type="button" class="work-card spot" data-case-open="case-zatca" aria-haspopup="dialog">
-              <span class="work-chip">Government</span><span class="work-go">Case study <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="work-thumb work-thumb-viz"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#viz-zatca"/></svg><span class="client-logo"><img src="assets/images/clients/zakat.jpg" alt="Zakat, Tax and Customs Authority logo" width="640" height="192" loading="lazy" decoding="async" /></span></span>
-              <span class="work-info"><span class="work-title">ZATCA</span><span class="work-desc">Employee management services · Case study</span></span>
-            </button>
-          </li>
-          <li class="work-item" data-cats="gov enterprise">
-            <button type="button" class="work-card spot" data-case-open="case-hrsd" aria-haspopup="dialog">
-              <span class="work-chip">Government</span><span class="work-go">Case study <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="work-thumb work-thumb-viz"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#viz-hrsd"/></svg><span class="client-logo"><img src="assets/images/clients/hrsd.jpg" alt="Ministry of Human Resources and Social Development logo" width="640" height="192" loading="lazy" decoding="async" /></span></span>
-              <span class="work-info"><span class="work-title">HRSD · Masar</span><span class="work-desc">Government employee services · Case study</span></span>
-            </button>
-          </li>
-          <li class="work-item" data-cats="gov enterprise">
-            <button type="button" class="work-card spot" data-case-open="case-imsiu" aria-haspopup="dialog">
-              <span class="work-chip">Government</span><span class="work-go">Case study <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="work-thumb work-thumb-viz"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#viz-imsiu"/></svg><span class="client-logo"><img src="assets/images/clients/imam.jpg" alt="Imam Mohammad Ibn Saud Islamic University logo" width="640" height="192" loading="lazy" decoding="async" /></span></span>
-              <span class="work-info"><span class="work-title">IMSIU</span><span class="work-desc">University services portal · React · Case study</span></span>
-            </button>
-          </li>
+      <div class="slider reveal" data-slider>
+        <ul class="slider-track work-track" data-slider-track tabindex="0" aria-label="Selected work, scroll horizontally">
 
           <!-- Corporate websites -->
           <li class="work-item" data-cats="corporate">
@@ -1031,6 +981,13 @@
             </a>
           </li>
         </ul>
+        <div class="container slider-controls">
+          <div class="slider-progress" aria-hidden="true"><span data-slider-progress></span></div>
+          <div class="slider-buttons">
+            <button type="button" class="slider-btn" data-slider-prev aria-label="Previous projects"><svg class="icon" aria-hidden="true" style="transform:rotate(180deg)"><use href="#i-arrow"/></svg></button>
+            <button type="button" class="slider-btn" data-slider-next aria-label="Next projects"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1393,28 +1350,6 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <a class="footer-logo" href="#top" aria-label="Hesham Gamal — back to top"><svg class="footer-mark" aria-hidden="true"><use href="#logo-hg"/></svg><span>Hesham Gamal</span></a>
-          <p class="footer-tag">Senior Software Engineer · Angular · React · Node.js · AI</p>
-        </div>
-        <nav class="footer-nav" aria-label="Footer">
-          <a href="#about">About</a>
-          <a href="#experience">Experience</a>
-          <a href="#case-studies">Case studies</a>
-          <a href="#videos">Videos</a>
-          <a href="#insights">Insights</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <ul class="social-icons footer-social" aria-label="Social profiles">
-          <li><a data-brand="linkedin" href="https://www.linkedin.com/in/hesham-gamal-883905427/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
-          <li><a data-brand="github" href="https://github.com/hesham-gamal" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a></li>
-          <li><a data-brand="youtube" href="https://www.youtube.com/@hesham-gamal" target="_blank" rel="noopener" aria-label="YouTube (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg></a></li>
-          <li><a data-brand="facebook" href="https://www.facebook.com/heshamgamaldev" target="_blank" rel="noopener" aria-label="Facebook (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
-          <li><a data-brand="whatsapp" href="https://wa.me/201090353855" target="_blank" rel="noopener" aria-label="WhatsApp (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></a></li>
-          <li><a data-brand="email" href="mailto:hesham.gamal23192@gmail.com" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
-        </ul>
-      </div>
       <div class="footer-bottom">
         <p>© <span data-year>2026</span> Hesham Gamal. All rights reserved.</p>
         <p>Designed &amp; engineered by hand · <a href="Hesham_Gamal.pdf" download="Hesham-Gamal-Senior-Software-Engineer-CV.pdf">Download CV</a></p>

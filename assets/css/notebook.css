@@ -178,6 +178,18 @@ body { background: var(--bg); }
 .slider-progress span { background: var(--nb-hl); }
 .slider-btn:hover:not(:disabled) { background: var(--nb-dark); border-color: var(--nb-dark); }
 
+/* Work slider (same as the others): one project = one card */
+.work-track .work-item { flex: 0 0 clamp(270px, 80vw, 380px); scroll-snap-align: start; list-style: none; }
+.work-track .work-card { height: 100%; }
+.slider-track.is-dragging .work-card { pointer-events: none; }
+.work-track .work-item:nth-child(odd) .work-card { transform: rotate(-0.6deg); }
+.work-track .work-item:nth-child(even) .work-card { transform: rotate(0.6deg); }
+.work-track .work-card:hover { transform: rotate(0) translateY(-4px); }
+
+/* Footer: only the bottom line now */
+.site-footer:has(.container > .footer-bottom:first-child) { padding-block: 0.9rem calc(0.9rem + env(safe-area-inset-bottom)); }
+.site-footer .container > .footer-bottom:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+
 /* Footer */
 .site-footer { background: var(--bg-2); }
 
