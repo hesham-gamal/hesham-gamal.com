@@ -190,6 +190,35 @@ body { background: var(--bg); }
 .site-footer:has(.container > .footer-bottom:first-child) { padding-block: 0.9rem calc(0.9rem + env(safe-area-inset-bottom)); }
 .site-footer .container > .footer-bottom:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 
+/* ---------- Career timeline: compact notebook version (only with .timeline-nb) ---------- */
+.timeline-nb::before { background: var(--nb-margin); opacity: 0.55; }
+.timeline-nb .role::before { background: var(--bg); border-color: var(--nb-margin); }
+.timeline-nb .role.is-in::before { background: var(--nb-hl); border-color: var(--nb-dark); box-shadow: 0 0 0 4px rgba(233, 191, 58, 0.25); }
+.timeline-nb .role-date { width: fit-content; height: fit-content; align-self: start; justify-self: start; white-space: nowrap; padding: 0.2rem 0.6rem; background: var(--nb-y); color: var(--text); font-weight: 700;
+  transform: rotate(-1.5deg); box-shadow: 0 6px 10px -7px rgba(40, 25, 10, 0.55); }
+.timeline-nb .role:nth-of-type(3) .role-date { background: var(--nb-b); }
+.timeline-nb .role:nth-of-type(4) .role-date { background: var(--nb-p); }
+.timeline-nb .role:nth-of-type(5) .role-date { background: var(--nb-g); }
+@media (min-width: 880px) { .timeline-nb .role-date { justify-self: end; text-align: right; } }
+.timeline-nb .role-card { border-radius: 6px; gap: 0.75rem; }
+.timeline-nb .role:nth-of-type(2) .role-card { border-left: 4px solid var(--nb-hl); }
+
+.timeline-nb .role-clients { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.6rem; }
+.timeline-nb .role-clients-k { font: 700 var(--fs-xs) var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-3); }
+.timeline-nb .role-client-list { display: contents; }
+.timeline-nb .role-client-list li { list-style: none; padding: 0.15rem 0.6rem; border-radius: 3px; background: var(--surface-2); border: 1px solid var(--line);
+  font-size: var(--fs-sm); font-weight: 600; color: var(--text); }
+.timeline-nb .role-cases { font-size: var(--fs-sm); font-weight: 700; color: var(--accent-ink);
+  background: linear-gradient(transparent 60%, rgba(233, 191, 58, 0.55) 60%); }
+.timeline-nb .role-cases:hover { background: var(--nb-y); }
+
+.timeline-nb .role-more summary { width: fit-content; cursor: pointer; list-style: none; font-size: var(--fs-sm); font-weight: 700; color: var(--accent-ink); }
+.timeline-nb .role-more summary::-webkit-details-marker { display: none; }
+.timeline-nb .role-more summary::before { content: "+ "; }
+.timeline-nb .role-more[open] summary { font-size: 0; }
+.timeline-nb .role-more[open] summary::before { content: "− Hide details"; font-size: var(--fs-sm); }
+.timeline-nb .role-more[open] .role-points { margin-top: 0.7rem; }
+
 /* Footer */
 .site-footer { background: var(--bg-2); }
 
@@ -238,3 +267,7 @@ body { background: var(--bg); }
 @media (prefers-reduced-motion: reduce) {
   .yt-link, .post-link, .portrait-frame, .eyebrow, .status-pill { transform: none !important; }
 }
+
+/* At a glance = the About part now: the "How I work" row spans the whole card */
+.glance-grid .glance-wide { grid-column: 1 / -1; }
+.trust-list li { color: var(--text-2); }

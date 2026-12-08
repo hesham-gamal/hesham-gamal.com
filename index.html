@@ -187,7 +187,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@500;600;700;800&display=swap" />
 
   <link rel="stylesheet" href="assets/css/site.css?v=16" />
-  <link rel="stylesheet" href="assets/css/notebook.css?v=3" />
+  <link rel="stylesheet" href="assets/css/notebook.css?v=4" />
 </head>
 
 <body>
@@ -359,9 +359,7 @@
           <li><a class="nav-link" href="#experience">Experience</a></li>
           <li><a class="nav-link" href="#case-studies">Case Studies</a></li>
           <li><a class="nav-link" href="#work">Work</a></li>
-          <li><a class="nav-link" href="#videos">YouTube</a></li>
-          <li><a class="nav-link" href="#linkedin">LinkedIn</a></li>
-          <li><a class="nav-link" href="#facebook">Facebook</a></li>
+          <li><a class="nav-link" href="#videos" data-also="linkedin facebook">Social</a></li>
           <li><a class="nav-link" href="#contact">Contact</a></li>
           <li class="nav-indicator" aria-hidden="true" data-nav-indicator></li>
         </ul>
@@ -393,10 +391,8 @@
           <li><a href="#experience"><span>03</span>Experience</a></li>
           <li><a href="#case-studies"><span>04</span>Case Studies</a></li>
           <li><a href="#work"><span>05</span>Selected Work</a></li>
-          <li><a href="#videos"><span>06</span>YouTube</a></li>
-          <li><a href="#linkedin"><span>07</span>LinkedIn</a></li>
-          <li><a href="#facebook"><span>08</span>Facebook</a></li>
-          <li><a href="#contact"><span>09</span>Contact</a></li>
+          <li><a href="#videos"><span>06</span>Social</a></li>
+          <li><a href="#contact"><span>07</span>Contact</a></li>
         </ul>
       </nav>
       <div class="mobile-menu-cta">
@@ -463,7 +459,7 @@
     </section>
 
     <!-- ============ At a glance ============ -->
-    <section class="glance" aria-labelledby="glance-title">
+    <section class="glance" id="about" aria-labelledby="glance-title">
       <div class="container">
         <div class="glance-card reveal">
           <h2 class="glance-title" id="glance-title">At a glance</h2>
@@ -474,6 +470,7 @@
             <div><dt>Industries</dt><dd>Government · Banking · Higher education · AI</dd></div>
             <div><dt>Availability</dt><dd>On‑site, hybrid or remote</dd></div>
             <div><dt>Languages</dt><dd>Arabic (native) · English (professional)</dd></div>
+            <div class="glance-wide"><dt>How I work</dt><dd>Mentoring · code reviews · Agile/Scrum with backend, UX, QA, AI &amp; product teams · bilingual Arabic/English interfaces, accessibility &amp; performance</dd></div>
           </dl>
           <div class="glance-actions">
             <a class="btn btn-primary" href="mailto:hesham.gamal23192@gmail.com?subject=Senior%20Software%20Engineer%20opportunity"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> hesham.gamal23192@gmail.com</a>
@@ -481,51 +478,6 @@
             <a class="btn btn-ghost" href="https://www.linkedin.com/in/hesham-gamal-883905427/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn</a>
             <a class="btn btn-ghost" href="https://github.com/hesham-gamal" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Trust strip ============ -->
-    <section class="trust" aria-label="Organizations I have delivered work for">
-      <div class="container">
-        <p class="trust-label">Delivered digital services for</p>
-        <ul class="trust-list">
-          <li>Social Development Bank</li>
-          <li>Riyad Bank</li>
-          <li>Imam Mohammad Ibn Saud Islamic University</li>
-          <li>ZATCA</li>
-          <li>Ministry of Human Resources &amp; Social Development</li>
-          <li>Riyadh Economic Forum</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ About ============ -->
-    <section class="section about" id="about" aria-labelledby="about-title">
-      <div class="container about-grid">
-        <div class="section-head">
-          <p class="eyebrow reveal"><span>01</span> About</p>
-          <h2 class="section-title reveal" id="about-title">Engineering <span class="text-gradient">national‑scale</span> digital services.</h2>
-        </div>
-
-        <div class="about-body">
-          <p class="lead reveal">
-            I’m a Senior Software Engineer with more than eight years of experience building large‑scale, production
-            web applications with Angular, React.js, TypeScript and Node.js. I ship production work in both Angular and
-            React, and choose the right tool for each product.
-          </p>
-          <p class="reveal">
-            At Patexs I own frontend architecture end to end — feature modules, reusable components, state
-            management, routing, forms and typed HTTP clients — for national digital services delivered to the Social
-            Development Bank, HRSD (Masar), Riyad Bank, ZATCA and Imam Mohammad Ibn Saud Islamic University. Most
-            recently I built the React.js and Node.js layers of an AI‑powered archive assistant for the Riyadh Economic Forum.
-          </p>
-          <p class="reveal">
-            I specialise in scalable SPA architecture, secure bilingual Arabic/English interfaces, accessibility and
-            performance. I mentor developers, lead code reviews, and work closely with backend, UX, QA, AI and product
-            teams in Agile/Scrum environments.
-          </p>
-
         </div>
       </div>
     </section>
@@ -649,7 +601,7 @@
           <a class="btn btn-ghost reveal" href="Hesham_Gamal.pdf" download="Hesham-Gamal-Senior-Software-Engineer-CV.pdf"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Full CV (PDF)</a>
         </div>
 
-        <ol class="timeline" data-timeline>
+        <ol class="timeline timeline-nb" data-timeline>
           <li class="timeline-progress" aria-hidden="true"><span data-timeline-fill></span></li>
 
           <li class="role reveal">
@@ -663,14 +615,16 @@
                 <span class="tag tag-live"><span class="status-dot" aria-hidden="true"></span>Current</span>
               </header>
               <p>Enterprise web applications in Angular, React.js, TypeScript and Node.js for Saudi government, banking and higher‑education clients. I own the frontend architecture end to end: feature modules, reusable components, state management, routing, forms, typed HTTP clients and REST / Node.js integration.</p>
+              <div class="role-clients">
+                <span class="role-clients-k">Clients</span>
+                <ul class="role-client-list"><li>Riyadh Economic Forum</li><li>Social Development Bank</li><li>HRSD (Masar)</li><li>Riyad Bank</li><li>ZATCA</li><li>IMSIU</li></ul>
+                <a class="role-cases" href="#case-studies">See the 6 case studies ↓</a>
+              </div>
+              <details class="role-more"><summary>Show details</summary>
               <ul class="role-points">
-                <li><strong>Riyadh Economic Forum (AI)</strong> — built the React.js and Node.js layers of an AI‑powered Intelligent Archive Assistant (RAG) with source‑cited answers in Arabic and English, secured with SSO.</li>
-                <li><strong>Social Development Bank</strong> — contributed to <strong>24+ services</strong> across the bank’s ecosystem and delivered the full Self‑Assessment journey used by financing intermediaries to measure regulatory compliance.</li>
-                <li><strong>HRSD (Masar)</strong> — delivered services used by government agencies, replacing paper‑based HR processes with digital workflows.</li>
-                <li><strong>Riyad Bank</strong> — digital journeys for Personal Loan, Auto Lease and Mortgage with consistent validation and API data across all three; took part in an assignment analysing more than <strong>750,000 financing applications</strong>.</li>
-                <li><strong>ZATCA</strong> — led delivery of three internal HR services. <strong>IMSIU</strong> — React unified services portal plus ticketing, media publishing and e‑forms.</li>
                 <li>Raise quality through code reviews, Git workflows, CI/CD, and performance and accessibility improvements.</li>
               </ul>
+              </details>
               <ul class="tech-list tech-list-sm" aria-label="Technologies">
                 <li class="is-angular">Angular</li><li class="is-react">React.js</li><li>TypeScript</li><li>Node.js</li><li>RxJS</li><li>SSO</li><li>CI/CD</li><li>Azure</li>
               </ul>
@@ -687,12 +641,14 @@
                 </div>
               </header>
               <p>Led UI and application engineering for multiple web products, mentored developers and set coding standards for Angular, TypeScript, HTML and CSS.</p>
+              <details class="role-more"><summary>Show details</summary>
               <ul class="role-points">
                 <li>Converted UX designs and requirements into production Angular modules, reusable components and REST‑connected features that stayed maintainable as products scaled.</li>
                 <li>Designed component hierarchy, module structure and data flow for multi‑role platforms, separating admin, client and operational workflows.</li>
                 <li>Delivered <strong>Hourz</strong>, a project, resource and time‑tracking platform with client, resource and admin roles.</li>
                 <li>Delivered <strong>Quizt</strong>, an education platform covering admin, teacher, student and parent workflows.</li>
               </ul>
+              </details>
               <ul class="tech-list tech-list-sm" aria-label="Technologies">
                 <li class="is-angular">Angular</li><li>TypeScript</li><li>REST APIs</li><li>SASS</li><li>Bootstrap</li><li>Adobe XD</li>
               </ul>
@@ -708,10 +664,12 @@
                   <p class="role-company">WISYST <span class="muted">· Egypt</span></p>
                 </div>
               </header>
+              <details class="role-more"><summary>Show details</summary>
               <ul class="role-points">
                 <li>Built responsive production web interfaces with HTML, CSS and JavaScript for websites and web applications.</li>
                 <li>Converted client requirements into consistent, reusable layout and styling patterns across projects.</li>
               </ul>
+              </details>
               <ul class="tech-list tech-list-sm" aria-label="Skills">
                 <li>UI design</li><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>jQuery</li><li>Bootstrap</li><li>Responsive design</li><li>Photoshop</li><li>Adobe XD</li>
               </ul>
@@ -996,7 +954,7 @@
       <div class="container">
         <div class="section-head section-head-row">
           <div>
-            <p class="eyebrow reveal"><span>06</span> YouTube</p>
+            <p class="eyebrow reveal"><span>06</span> Social · YouTube</p>
             <h2 class="section-title reveal" id="videos-title">Deep dives, <span class="text-gradient">in a few minutes</span>.</h2>
           </div>
           <div class="insights-head reveal">
@@ -1065,7 +1023,7 @@
       <div class="container">
         <div class="section-head section-head-row">
           <div>
-            <p class="eyebrow reveal"><span>07</span> LinkedIn</p>
+            <p class="eyebrow reveal"><span>06</span> Social · LinkedIn</p>
             <h2 class="section-title reveal" id="linkedin-title">Two posts a day, <span class="text-gradient">on LinkedIn</span>.</h2>
           </div>
           <div class="insights-head reveal">
@@ -1246,7 +1204,7 @@
       <div class="container">
         <div class="section-head section-head-row">
           <div>
-            <p class="eyebrow reveal"><span>08</span> Facebook</p>
+            <p class="eyebrow reveal"><span>06</span> Social · Facebook</p>
             <h2 class="section-title reveal" id="facebook-title">The same ideas, <span class="text-gradient">in Arabic</span>.</h2>
           </div>
           <div class="insights-head reveal">
@@ -1306,7 +1264,7 @@
       <div class="container">
         <div class="contact-card spot reveal">
           <div class="contact-glow" aria-hidden="true"></div>
-          <p class="eyebrow"><span>09</span> Contact</p>
+          <p class="eyebrow"><span>07</span> Contact</p>
           <h2 class="contact-title" id="contact-title">Hiring a senior software engineer?</h2>
           <p class="contact-lead">I’m open to Senior Software Engineer, Senior Frontend and Angular roles — on‑site, hybrid or remote. The fastest way to reach me is email or LinkedIn.</p>
 
@@ -1525,6 +1483,6 @@
     </div>
   </dialog>
 
-  <script src="assets/js/site.js?v=10" defer></script>
+  <script src="assets/js/site.js?v=11" defer></script>
 </body>
 </html>

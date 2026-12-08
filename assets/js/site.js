@@ -75,6 +75,9 @@
   const indicator = $("[data-nav-indicator]");
   const navList = $("[data-nav-list]");
   const sectionMap = new Map(navLinks.map((a) => [a.getAttribute("href").slice(1), a]));
+  // a link can also stand for other sections: <a href="#videos" data-also="linkedin facebook">Social</a>
+  const alsoOf = (a) => (a.dataset.also || "").split(/\s+/).filter(Boolean);
+  navLinks.forEach((a) => alsoOf(a).forEach((id) => sectionMap.set(id, a)));
 
   const moveIndicator = (link) => {
     if (!indicator || !navList) return;
@@ -89,7 +92,7 @@
   const setActive = (id) => {
     let active = null;
     navLinks.forEach((a) => {
-      const on = a.getAttribute("href") === `#${id}`;
+      const on = a.getAttribute("href") === `#${id}` || alsoOf(a).includes(id);
       a.classList.toggle("is-active", on);
       if (on) { a.setAttribute("aria-current", "true"); active = a; } else { a.removeAttribute("aria-current"); }
     });
