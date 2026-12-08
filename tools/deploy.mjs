@@ -2,7 +2,7 @@
 /**
  * Uploads the site's auto-updated files to hesham-gamal.com over encrypted FTP (Node port of deploy-insights.ps1).
  * Called after each LinkedIn publish (G:\my brand\linkedin\engine\scripts\run-scheduled.mjs), or by hand:
- *   node tools/deploy.mjs                      index.html + site.css + assets/images/{posts,youtube}/*.jpg
+ *   node tools/deploy.mjs                      index.html + site.css + notebook.css + assets/images/{posts,youtube}/*.jpg
  *   node tools/deploy.mjs --files a,b          exactly these site files (paths relative to the site folder)
  *   node tools/deploy.mjs --test               check the FTP connection and the live site, upload nothing
  *   node tools/deploy.mjs --force              upload even if the live site does not look like the new design yet
@@ -85,7 +85,7 @@ try {
     if (list) files = list.split(",").map((f) => f.trim().replace(/\\/g, "/")).filter(Boolean);
     else {
       // the page and its stylesheet always travel together (a new section needs both)
-      files = ["index.html", "assets/css/site.css"];
+      files = ["assets/css/site.css", "assets/css/notebook.css", "index.html"].filter((f) => existsSync(join(SITE, f)));
       for (const dir of ["assets/images/posts", "assets/images/youtube", "assets/images/facebook"]) {
         const full = join(SITE, dir);
         if (existsSync(full)) files.push(...readdirSync(full).filter((n) => /\.jpg$/i.test(n)).map((n) => `${dir}/${n}`));

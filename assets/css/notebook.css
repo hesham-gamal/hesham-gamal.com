@@ -1,0 +1,228 @@
+/* ==========================================================================
+   Notebook accents — loaded AFTER site.css. Same look as the posts, videos
+   and covers: paper, ink, highlighter, sticky notes, polaroids.
+   Body text, experience and case studies stay clean and readable.
+   (Preview only until Hesham approves — not linked from index.html yet.)
+   ========================================================================== */
+
+:root {
+  /* Paper + ink instead of white + blue */
+  --bg: #f6ecd2;
+  --bg-2: #f9f1dc;
+  --surface: #fffaf0;
+  --surface-2: #f3e8cc;
+  --surface-3: #ebdcb8;
+  --line: #e2d3b1;
+  --line-2: #cdb88f;
+
+  --text: #2b2118;
+  --text-2: #554536;
+  --text-3: #6f6052;
+
+  --accent: #9a4a16;        /* warm ink for links / numbers */
+  --accent-ink: #7a3d14;
+  --accent-2: #b7791f;
+  --navy: #2b2118;
+  --accent-soft: #fbefc8;
+  --grad: linear-gradient(120deg, #9a4a16 0%, #b7791f 100%);
+
+  /* Notebook colours (same as posts / dashboard) */
+  --nb-y: #f2df7e; --nb-p: #f0bfca; --nb-g: #b5dcb9; --nb-b: #b7d2ec; --nb-o: #f0c995;
+  --nb-hl: #e9bf3a; --nb-rule: rgba(96, 128, 170, 0.2); --nb-margin: #d77a6e; --nb-dark: #2b2118;
+
+  --shadow-sm: 0 1px 2px rgba(40, 25, 10, 0.08);
+  --shadow: 0 14px 24px -16px rgba(40, 25, 10, 0.45);
+  --shadow-lg: 0 24px 40px -22px rgba(40, 25, 10, 0.6);
+}
+
+body { background: var(--bg); }
+::selection { background: var(--nb-y); color: var(--text); }
+
+/* Highlighter instead of the blue gradient text */
+.text-gradient {
+  background: linear-gradient(transparent 58%, var(--nb-hl) 58%, var(--nb-hl) 90%, transparent 90%);
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+  padding: 0 0.08em;
+}
+
+/* Logo: dark ink with a highlighter dot */
+#hg-bg stop { stop-color: #2b2118; }
+#logo-hg circle { fill: #e9bf3a; }
+.brand-mark { box-shadow: 0 6px 14px -6px rgba(40, 25, 10, 0.6); }
+
+/* Header on paper */
+.site-header.is-scrolled { background: rgba(246, 236, 210, 0.9); box-shadow: 0 8px 18px -16px rgba(40, 25, 10, 0.6); }
+.menu-open .site-header { background: var(--bg); }
+.nav-list { background: rgba(255, 250, 240, 0.85); }
+
+/* ---------- Hero: the one notebook page (ruled lines + red margin) ---------- */
+.hero {
+  background:
+    linear-gradient(90deg, transparent 56px, var(--nb-margin) 56px, var(--nb-margin) 58px, transparent 58px),
+    repeating-linear-gradient(transparent 0 35px, var(--nb-rule) 35px 36px),
+    var(--bg);
+}
+.hero::after { display: none; }
+
+.status-pill { background: var(--nb-g); border-color: transparent; color: var(--text); transform: rotate(-1.5deg); box-shadow: 0 6px 12px -8px rgba(40, 25, 10, 0.6); }
+
+/* Portrait as a taped polaroid */
+.portrait { position: relative; }
+.portrait-frame {
+  border-radius: 3px;
+  background: var(--nb-dark);
+  box-shadow: 0 0 0 14px #fffdf6, 0 30px 40px -18px rgba(40, 25, 10, 0.65);
+  transform: rotate(2deg);
+}
+.portrait::before {
+  content: ""; position: absolute; z-index: 2; top: -18px; left: 50%; width: 120px; height: 30px;
+  transform: translateX(-50%) rotate(-3deg); background: rgba(242, 223, 126, 0.85);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+.portrait-card { border-radius: 3px; background: var(--nb-y); border: 0; transform: rotate(-2deg); }
+
+/* Buttons: ink + offset shadow, like the dashboard */
+.btn { border-radius: 8px; }
+.btn-primary { background: var(--nb-dark); color: #f6ecd2; box-shadow: 3px 3px 0 var(--nb-hl); }
+.btn-primary:hover { background: #4a3b2c; box-shadow: 4px 4px 0 var(--nb-hl); }
+.btn-ghost { background: #fffaf0; border: 1.5px solid var(--nb-dark); color: var(--text); box-shadow: 3px 3px 0 var(--nb-dark); }
+.btn-ghost:hover { background: var(--nb-y); border-color: var(--nb-dark); }
+
+/* ---------- Section labels become sticky notes ---------- */
+.eyebrow {
+  width: fit-content;
+  justify-self: start;
+  padding: 0.35rem 0.8rem 0.3rem;
+  background: var(--nb-y);
+  color: var(--text);
+  font-weight: 700;
+  transform: rotate(-1.5deg);
+  box-shadow: 0 8px 12px -8px rgba(40, 25, 10, 0.55);
+}
+.eyebrow span { color: var(--accent-ink); }
+.section:nth-of-type(4n+1) .eyebrow { background: var(--nb-b); }
+.section:nth-of-type(4n+2) .eyebrow { background: var(--nb-p); }
+.section:nth-of-type(4n+3) .eyebrow { background: var(--nb-g); }
+.section:nth-of-type(even) { background: var(--bg-2); }
+
+/* At a glance = a pinned index card */
+.glance-card { border-radius: 3px; background: #fffaf0; position: relative;
+  background-image: repeating-linear-gradient(transparent 0 31px, var(--nb-rule) 31px 32px); }
+.glance-card::before {
+  content: ""; position: absolute; top: -9px; left: 50%; width: 18px; height: 18px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e66 0 30%, #b22 70%); box-shadow: 0 3px 5px rgba(0, 0, 0, 0.35);
+}
+
+/* Cards: paper, small radius — text inside unchanged */
+.bento-card, .role-card, .case-card, .work-card, .glance-card { border-radius: 6px; }
+.tech-list li { border-radius: 3px; }
+
+/* Dark blocks: dark ink instead of navy/blue */
+.bento-ai, .contact-card {
+  background: var(--nb-dark) repeating-linear-gradient(transparent 0 35px, rgba(246, 236, 210, 0.05) 35px 36px);
+  color: #e9dcc0; border-radius: 8px;
+}
+.contact-card .eyebrow { background: var(--nb-y); color: var(--text); }
+.contact-card .eyebrow span { color: var(--accent-ink); }
+.contact-card .btn-primary { background: var(--nb-y); color: var(--text); box-shadow: 3px 3px 0 #000; }
+.contact-card .btn-primary:hover { background: #f6e89a; }
+.contact-card .social-icons a:hover, .contact-card .social-icons a:focus-visible { color: var(--text); }
+/* cream text instead of the light-blue text used on the old navy blocks */
+.contact-lead, .bento-ai p, .ai-line { color: #d8c9a8; }
+.bento-ai, .contact-card { color: #e9dcc0; }
+.contact-k { color: var(--nb-y); }
+.contact-alt { color: #e9dcc0; }
+.tech-list li.is-ai, .tech-badge-ai { background: var(--nb-dark); }
+.timeline-progress span { background: var(--nb-hl); }
+.filter.is-active { background: var(--nb-dark); border-color: var(--nb-dark); }
+
+/* ---------- YouTube / LinkedIn / Facebook = polaroids ---------- */
+.yt-link, .post-link {
+  border-radius: 2px;
+  border: 0;
+  background: #fffdf6;
+  padding: 10px 10px 0;
+  box-shadow: 0 18px 26px -18px rgba(40, 25, 10, 0.75);
+  transform: rotate(-1deg);
+}
+.yt-card:nth-child(even) .yt-link, .post-card:nth-child(even) .post-link { transform: rotate(1.1deg); }
+.yt-link:hover, .post-link:hover { transform: rotate(0) translateY(-4px); box-shadow: 0 26px 34px -20px rgba(40, 25, 10, 0.8); }
+.yt-media, .post-media { border-bottom: 0; border-radius: 0; }
+.yt-card, .post-card { position: relative; }
+.yt-card::before, .post-card::before {
+  content: ""; position: absolute; z-index: 2; top: -9px; left: 50%; width: 74px; height: 20px;
+  transform: translateX(-50%) rotate(-4deg); background: rgba(242, 223, 126, 0.8); box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
+}
+.post-card:nth-child(3n+2)::before { background: rgba(183, 210, 236, 0.85); transform: translateX(-50%) rotate(3deg); }
+.post-card:nth-child(3n)::before { background: rgba(240, 191, 202, 0.85); }
+.post-tag { border-radius: 2px; background: var(--nb-y); color: var(--text); }
+.post-card-cta .post-link { background: var(--nb-dark); color: #e9dcc0; }
+.post-card-cta .post-excerpt { color: #d8c9a8; }
+
+/* LinkedIn cards: image + title only, so every card is the same size (the whole card links to the post) */
+/* (same for Facebook) */
+:is(#linkedin, #facebook) .post-card:not(.post-card-cta) :is(.post-excerpt, .post-meta, .post-cta) { display: none; }
+:is(#linkedin, #facebook) .post-card:not(.post-card-cta) .post-body { padding: 0.8rem 0.4rem 0.9rem; }
+:is(#linkedin, #facebook) .post-card:not(.post-card-cta) .post-title {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  min-height: calc(1.3em * 2);
+}
+
+/* YouTube slider (same as LinkedIn): one card = one polaroid, title in two lines max */
+.yt-track .yt-card { flex: 0 0 clamp(290px, 82vw, 420px); scroll-snap-align: start; list-style: none; }
+.yt-track .yt-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: calc(1.35em * 2); }
+.yt-track .yt-body { padding: 0.8rem 0.4rem 0.9rem; }
+.slider-progress span { background: var(--nb-hl); }
+.slider-btn:hover:not(:disabled) { background: var(--nb-dark); border-color: var(--nb-dark); }
+
+/* Footer */
+.site-footer { background: var(--bg-2); }
+
+/* ---------- Dark mode = the notebook at night (dark paper, cream ink) ---------- */
+[data-theme="dark"] {
+  --bg: #1e1913; --bg-2: #231d16; --surface: #2b231a; --surface-2: #32291f; --surface-3: #3a3025;
+  --line: #3b3126; --line-2: #54473a;
+  --text: #f3e9d2; --text-2: #cdbfa3; --text-3: #a5967c;
+  --accent: #e9bf3a; --accent-ink: #f2d675; --accent-2: #f0c995; --accent-soft: rgba(233, 191, 58, 0.12);
+  --nb-rule: rgba(183, 210, 236, 0.08);
+}
+[data-theme="dark"] .site-header.is-scrolled, [data-theme="dark"] .menu-open .site-header { background: rgba(30, 25, 19, 0.9); }
+[data-theme="dark"] .nav-list { background: rgba(43, 35, 26, 0.85); }
+[data-theme="dark"] .text-gradient { background: linear-gradient(transparent 58%, rgba(233, 191, 58, 0.45) 58%, rgba(233, 191, 58, 0.45) 90%, transparent 90%); }
+[data-theme="dark"] .btn-ghost { background: var(--surface); border-color: var(--text-2); color: var(--text); box-shadow: 3px 3px 0 #000; }
+[data-theme="dark"] .btn-ghost:hover { background: var(--surface-3); }
+[data-theme="dark"] .btn-primary { background: var(--nb-y); color: #2b2118; box-shadow: 3px 3px 0 #000; }
+[data-theme="dark"] .glance-card { background-color: var(--surface); }
+[data-theme="dark"] .yt-link, [data-theme="dark"] .post-link { background: #f6ecd2; }
+[data-theme="dark"] .yt-title, [data-theme="dark"] .post-title { color: #2b2118; }
+[data-theme="dark"] .post-meta, [data-theme="dark"] .post-cta { color: #6f6052; }
+[data-theme="dark"] .hero {
+  background:
+    linear-gradient(90deg, transparent 56px, rgba(215, 122, 110, 0.55) 56px, rgba(215, 122, 110, 0.55) 58px, transparent 58px),
+    repeating-linear-gradient(transparent 0 35px, var(--nb-rule) 35px 36px),
+    var(--bg);
+}
+[data-theme="dark"] .hero::after { display: none; }
+[data-theme="dark"] .portrait-frame { box-shadow: 0 0 0 14px #f6ecd2, 0 30px 40px -18px rgba(0, 0, 0, 0.8); }
+[data-theme="dark"] .nav-indicator { box-shadow: inset 0 0 0 1px rgba(233, 191, 58, 0.3); }
+[data-theme="dark"] .contact-card .btn-primary { background: var(--nb-y); color: #2b2118; }
+[data-theme="dark"] .contact-card .btn-primary:hover { background: #f6e89a; }
+[data-theme="dark"] .section.work { background: var(--bg-2); }
+[data-theme="dark"] .bento-ai, [data-theme="dark"] .contact-card { background-color: #15110c; }
+[data-theme="dark"] .status-pill { color: #2b2118; }
+[data-theme="dark"] #hg-bg stop { stop-color: #4a3b2c; }
+[data-theme="dark"] .eyebrow { color: #2b2118; }
+[data-theme="dark"] .eyebrow span { color: #7a3d14; }
+[data-theme="dark"] ::selection { background: rgba(233, 191, 58, 0.35); color: #fff; }
+
+/* The red margin only where there is room for it (wide screens); smaller screens keep the ruled lines */
+@media (max-width: 1299px) {
+  .hero, [data-theme="dark"] .hero { background: repeating-linear-gradient(transparent 0 35px, var(--nb-rule) 35px 36px), var(--bg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yt-link, .post-link, .portrait-frame, .eyebrow, .status-pill { transform: none !important; }
+}

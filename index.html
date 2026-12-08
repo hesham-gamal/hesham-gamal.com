@@ -187,6 +187,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@500;600;700;800&display=swap" />
 
   <link rel="stylesheet" href="assets/css/site.css?v=16" />
+  <link rel="stylesheet" href="assets/css/notebook.css?v=2" />
 </head>
 
 <body>
@@ -1049,7 +1050,9 @@
             </div>
           </div>
         </div>
-        <ul class="yt-grid reveal" aria-label="Latest YouTube videos">
+        </div>
+      <div class="slider reveal" data-slider>
+        <ul class="slider-track yt-track" data-slider-track tabindex="0" aria-label="Latest YouTube videos, scroll horizontally">
             <!-- youtube:start -->
             <li class="yt-card">
               <a class="yt-link" href="https://www.youtube.com/watch?v=gqhORvrFBN0" target="_blank" rel="noopener" aria-label="Zoneless Angular Explained: What Triggers Change Detection Now — watch on YouTube (opens in a new tab)">
@@ -1089,6 +1092,13 @@
             </li>
             <!-- youtube:end -->
         </ul>
+        <div class="container slider-controls">
+          <div class="slider-progress" aria-hidden="true"><span data-slider-progress></span></div>
+          <div class="slider-buttons">
+            <button type="button" class="slider-btn" data-slider-prev aria-label="Previous videos"><svg class="icon" aria-hidden="true" style="transform:rotate(180deg)"><use href="#i-arrow"/></svg></button>
+            <button type="button" class="slider-btn" data-slider-next aria-label="Next videos"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
       </div>
     </section>
 
