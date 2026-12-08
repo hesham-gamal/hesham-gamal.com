@@ -106,8 +106,13 @@ function noTrustStrip(html) {
   return html.replace(/\s*<!-- =+ Trust strip =+ -->\s*<section class="trust"[\s\S]*?<\/section>/, "");
 }
 
+// 8) Full-width layout (no boxed 1200px container): a body class that notebook.css reads.
+function fullWidth(html) {
+  return html.replace("<body>", '<body class="nb-full">');
+}
+
 export function notebookHtml(html) {
-  return noTrustStrip(socialLink(glanceAsAbout(compactTimeline(slimFooter(workSlider(youtubeSlider(html)))))));
+  return fullWidth(noTrustStrip(socialLink(glanceAsAbout(compactTimeline(slimFooter(workSlider(youtubeSlider(html))))))));
 }
 
 if (process.argv.includes("--apply")) {

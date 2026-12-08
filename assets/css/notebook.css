@@ -271,3 +271,9 @@ body { background: var(--bg); }
 /* At a glance = the About part now: the "How I work" row spans the whole card */
 .glance-grid .glance-wide { grid-column: 1 / -1; }
 .trust-list li { color: var(--text-2); }
+
+/* Full width (not boxed): content uses the whole screen; only the side gutter stays. On wide screens the gutter
+   clears the red margin line (56px) of the hero. Long text keeps its own reading width (max-width in ch/rem). */
+.nb-full { --max: 100%; }
+.nb-full .container { max-width: none; padding-inline: clamp(1rem, 0.4rem + 3vw, 4rem); }
+@media (min-width: 1300px) { .nb-full .container { padding-inline: max(5vw, 5.5rem); } }
