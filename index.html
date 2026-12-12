@@ -1038,6 +1038,17 @@
         <ul class="slider-track" data-slider-track tabindex="0" aria-label="All LinkedIn posts, scroll horizontally">
             <!-- linkedin-posts:start -->
             <li class="post-card">
+              <a class="post-link" href="https://www.linkedin.com/feed/update/urn:li:share:7537367213763100672/" target="_blank" rel="noopener" aria-label="Quick Byte #08: Four caching strategies — read on LinkedIn (opens in a new tab)">
+                <span class="post-media"><img src="assets/images/posts/qb08-caching-strategies.jpg" alt="Comparison card of four caching strategies. Cache-aside: the app fills the cache on a miss, for read-heavy data; stale until the TTL ends or it is invalidated. Write-through: write cache and database together, for data read right after writing; slower writes. Write-behind: write the cache now and the database later, for write-heavy workloads; writes can be lost if the cache fails. Stale-while-revalidate: serve the old copy and refresh in the background, for HTTP responses; someone sees the previous version once. Takeaway: pick by what hurts more, stale data, slow writes or lost writes." width="540" height="675" loading="lazy" decoding="async" /></span>
+                <span class="post-body">
+                  <span class="post-meta"><span class="post-tag">Architecture</span><time datetime="2026-12-12">Dec 12, 2026</time></span>
+                  <span class="post-title">Quick Byte #08: Four caching strategies</span>
+                  <span class="post-excerpt">&quot;Just add a cache.&quot; Fine, but which kind?</span>
+                  <span class="post-cta">Read on LinkedIn <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+                </span>
+              </a>
+            </li>
+            <li class="post-card">
               <a class="post-link" href="https://www.linkedin.com/feed/update/urn:li:share:7537063661782306818/" target="_blank" rel="noopener" aria-label="Quick Byte #09: Sessions, JWT or OAuth? — read on LinkedIn (opens in a new tab)">
                 <span class="post-media"><img src="assets/images/posts/qb09-sessions-jwt-oauth.jpg" alt="Comparison card of three authentication approaches. Session cookie: the server remembers the user, for classic web apps; needs shared session storage when scaling and CSRF protection. JWT: a signed token with claims, for APIs and service-to-service calls; hard to revoke early, keep it short-lived. OAuth 2.0 with OpenID Connect: a trusted provider signs the user in, for single sign-on; SPAs should use Authorization Code with PKCE. Takeaway: they are not rivals, an SSO login can end in a session or a token." width="540" height="675" loading="lazy" decoding="async" /></span>
                 <span class="post-body">
