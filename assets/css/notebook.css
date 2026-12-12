@@ -139,7 +139,7 @@ body { background: var(--bg); }
 .timeline-progress span { background: var(--nb-hl); }
 .filter.is-active { background: var(--nb-dark); border-color: var(--nb-dark); }
 
-/* ---------- YouTube / LinkedIn / Facebook = polaroids ---------- */
+/* ---------- YouTube / LinkedIn = polaroids ---------- */
 .yt-link, .post-link {
   border-radius: 2px;
   border: 0;
@@ -162,11 +162,10 @@ body { background: var(--bg); }
 .post-card-cta .post-link { background: var(--nb-dark); color: #e9dcc0; }
 .post-card-cta .post-excerpt { color: #d8c9a8; }
 
-/* LinkedIn cards: image + title only, so every card is the same size (the whole card links to the post) */
-/* (same for Facebook) */
-:is(#linkedin, #facebook) .post-card:not(.post-card-cta) :is(.post-excerpt, .post-meta, .post-cta) { display: none; }
-:is(#linkedin, #facebook) .post-card:not(.post-card-cta) .post-body { padding: 0.8rem 0.4rem 0.9rem; }
-:is(#linkedin, #facebook) .post-card:not(.post-card-cta) .post-title {
+/* LinkedIn cards: image + title only, so every card is the same size (the whole card links to the post) */
+#linkedin .post-card:not(.post-card-cta) :is(.post-excerpt, .post-meta, .post-cta) { display: none; }
+#linkedin .post-card:not(.post-card-cta) .post-body { padding: 0.8rem 0.4rem 0.9rem; }
+#linkedin .post-card:not(.post-card-cta) .post-title {
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   min-height: calc(1.3em * 2);
 }

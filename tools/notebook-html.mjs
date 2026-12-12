@@ -11,7 +11,7 @@ const controls = (what) => `
           </div>
         </div>`;
 
-// 1) YouTube grid -> full-width slider, like LinkedIn / Facebook (same site.js code).
+// 1) YouTube grid -> full-width slider, like LinkedIn (same site.js code).
 //    The <!-- youtube:start/end --> markers stay inside the list, so tools/sync-youtube.mjs keeps working.
 function youtubeSlider(html) {
   return html.replace(
@@ -84,18 +84,17 @@ function glanceAsAbout(html) {
   return html;
 }
 
-// 6) One "Social" link instead of YouTube / LinkedIn / Facebook (header + mobile menu). It points to the first of the
+// 6) One "Social" link instead of YouTube / LinkedIn (header + mobile menu). It points to the first of the
 //    three sections and stays highlighted on all three (data-also, read by site.js). Numbers: Social 06, Contact 07.
 function socialLink(html) {
   html = html.replace(
-    /<li><a class="nav-link" href="#videos">YouTube<\/a><\/li>\s*<li><a class="nav-link" href="#linkedin">LinkedIn<\/a><\/li>\s*<li><a class="nav-link" href="#facebook">Facebook<\/a><\/li>/,
-    '<li><a class="nav-link" href="#videos" data-also="linkedin facebook">Social</a></li>');
+    /<li><a class="nav-link" href="#videos">YouTube<\/a><\/li>\s*<li><a class="nav-link" href="#linkedin">LinkedIn<\/a><\/li>/,
+    '<li><a class="nav-link" href="#videos" data-also="linkedin">Social</a></li>');
   html = html.replace(
-    /<li><a href="#videos"><span>06<\/span>YouTube<\/a><\/li>\s*<li><a href="#linkedin"><span>07<\/span>LinkedIn<\/a><\/li>\s*<li><a href="#facebook"><span>08<\/span>Facebook<\/a><\/li>\s*<li><a href="#contact"><span>09<\/span>Contact<\/a><\/li>/,
+    /<li><a href="#videos"><span>06<\/span>YouTube<\/a><\/li>\s*<li><a href="#linkedin"><span>07<\/span>LinkedIn<\/a><\/li>\s*<li><a href="#contact"><span>08<\/span>Contact<\/a><\/li>/,
     '<li><a href="#videos"><span>06</span>Social</a></li>\n          <li><a href="#contact"><span>07</span>Contact</a></li>');
   html = html.replace('<p class="eyebrow reveal"><span>06</span> YouTube</p>', '<p class="eyebrow reveal"><span>06</span> Social · YouTube</p>');
   html = html.replace('<p class="eyebrow reveal"><span>07</span> LinkedIn</p>', '<p class="eyebrow reveal"><span>06</span> Social · LinkedIn</p>');
-  html = html.replace('<p class="eyebrow reveal"><span>08</span> Facebook</p>', '<p class="eyebrow reveal"><span>06</span> Social · Facebook</p>');
   html = html.replace('<p class="eyebrow"><span>09</span> Contact</p>', '<p class="eyebrow"><span>07</span> Contact</p>');
   html = html.replace("assets/js/site.js?v=10", "assets/js/site.js?v=11");
   return html;

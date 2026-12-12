@@ -6,8 +6,7 @@ import { createServer } from "node:http";
 import { readFileSync, existsSync, statSync } from "node:fs";
 import { join, extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { notebookHtml } from "./notebook-html.mjs";
-import { withoutFacebook } from "./remove-facebook.mjs"; // preview of the site without the Facebook Page (2026-12-12)
+import { notebookHtml } from "./notebook-html.mjs";
 
 const SITE = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const PORT = Number(process.env.PORT || 5541);
@@ -21,7 +20,7 @@ createServer((req, res) => {
   if (!file.startsWith(SITE + sep) || !existsSync(file) || !statSync(file).isFile()) { res.writeHead(404); return res.end("not found"); }
   let body = readFileSync(file);
   if (file === join(SITE, "index.html")) {
-    body = withoutFacebook(notebookHtml(body.toString("utf8")));
+    body = notebookHtml(body.toString("utf8"));
     if (!body.includes("notebook.css")) body = body.replace(/(<link[^>]+site\.css[^>]*>)/, `$1\n  <link rel="stylesheet" href="assets/css/notebook.css?v=${Date.now()}" />`);
   }
   res.writeHead(200, { "Content-Type": TYPES[extname(file).toLowerCase()] || "application/octet-stream", "Cache-Control": "no-store" });

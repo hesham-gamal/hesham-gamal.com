@@ -1064,7 +1064,6 @@ a.work-card:hover, button.work-card:hover { border-color: var(--line-2); transfo
 .social-icons a[data-brand="linkedin"] { --brand: #0a66c2; }
 .social-icons a[data-brand="github"] { --brand: #24292f; }
 .social-icons a[data-brand="youtube"] { --brand: #ff0033; }
-.social-icons a[data-brand="facebook"] { --brand: #1877f2; }
 .social-icons a[data-brand="whatsapp"] { --brand: #25d366; }
 .footer-bottom {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
@@ -1509,6 +1508,6 @@ a.work-card:hover, button.work-card:hover { transform: translateY(-4px); box-sha
 
 [data-theme="dark"] .post-tag { color: #93c5fd; }
 
-/* Facebook Page section (Arabic posts) + old #insights / #quick-bytes links land on the LinkedIn section */
+/* Old #insights / #quick-bytes links land on the LinkedIn section */
 .anchor-alias { position: absolute; display: block; width: 0; height: 0; overflow: hidden; }
 .post-card-ar .post-title, .post-card-cta .post-title[lang="ar"] { font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif; text-align: right; line-height: 1.5; }

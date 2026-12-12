@@ -216,7 +216,7 @@ if (DRY) { log("dry run: nothing committed"); process.exit(0); }
 for (const [repo, paths, msg] of [
   [NOTES, ["README.md", "notes", "quick-bytes"], `Notes: sync published LinkedIn posts (latest: ${latest})`],
   [PROFILE, ["README.md"], `Profile: latest posts (${latest})`],
-  [SITE, ["index.html", "assets/images/posts", "assets/images/youtube", "assets/images/facebook"], `Insights: sync LinkedIn posts (latest: ${latest})`],
+  [SITE, ["index.html", "assets/images/posts", "assets/images/youtube"], `Insights: sync LinkedIn posts (latest: ${latest})`],
 ]) {
   try { commitPush(repo, paths.filter((p) => existsSync(join(repo, p))), msg); } catch (e) { failed = true; log(`${basename(repo)}: ${e.message.split("\n")[0]}`); }
 }

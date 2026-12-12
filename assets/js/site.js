@@ -75,7 +75,7 @@
   const indicator = $("[data-nav-indicator]");
   const navList = $("[data-nav-list]");
   const sectionMap = new Map(navLinks.map((a) => [a.getAttribute("href").slice(1), a]));
-  // a link can also stand for other sections: <a href="#videos" data-also="linkedin facebook">Social</a>
+  // a link can also stand for other sections: <a href="#videos" data-also="linkedin">Social</a>
   const alsoOf = (a) => (a.dataset.also || "").split(/\s+/).filter(Boolean);
   navLinks.forEach((a) => alsoOf(a).forEach((id) => sectionMap.set(id, a)));
 
@@ -344,7 +344,7 @@
     moveIndicator($(".nav-link.is-active"));
   });
 
-  /* ---------- Post sliders: LinkedIn + Facebook (scroll-snap + buttons + drag) ---------- */
+  /* ---------- Post sliders: LinkedIn (scroll-snap + buttons + drag) ---------- */
   document.querySelectorAll("[data-slider]").forEach((slider) => {
   const sTrack = $("[data-slider-track]", slider);
   if (sTrack) {
