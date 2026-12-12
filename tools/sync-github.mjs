@@ -131,7 +131,7 @@ ${hasImg ? `<img src="image.jpg" alt="${t.alt.replace(/"/g, "&quot;")}" width="5
 
 One idea, one picture — short visual tips and comparisons on **Angular**, **React**, **Node.js**, **AI** and **architecture**, by [Hesham Gamal](https://hesham-gamal.com).
 
-A new one is posted on [LinkedIn](${LINKEDIN_ACTIVITY}) every morning and added here automatically — and in Arabic on my [Facebook Page](https://www.facebook.com/heshamgamaldev).
+A new one is posted on [LinkedIn](${LINKEDIN_ACTIVITY}) every morning and added here automatically.
 
 <table>
 ${rowsQ.join("\n")}
