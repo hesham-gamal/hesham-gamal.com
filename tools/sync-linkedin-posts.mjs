@@ -148,7 +148,8 @@ for (const e of entries.sort((a, b) => new Date(b.publishedAt) - new Date(a.publ
   const linksOnly = /^▶ YouTube:/.test(text.trim());
   const fullText = existsSync(join(dir, "post.full.txt")) ? readFileSync(join(dir, "post.full.txt"), "utf8") : text;
   const alt = existsSync(join(dir, "alt.txt")) ? readFileSync(join(dir, "alt.txt"), "utf8").trim() : meta.topic || folder;
-  const title = meta.topic || folder.replace(/^\d+-/, "").replace(/-/g, " ");
+  // video posts: "Promote YouTube video 07 (07 - Name)" is an internal topic, visitors see "Video: Name"
+  const title = (meta.topic || folder.replace(/^\d+-/, "").replace(/-/g, " ")).replace(/^Promote YouTube video \d+ \(\d+ - (.+)\)$/, "Video: $1");
   const tag = PILLARS[(meta.pillar || "").toLowerCase()] || "Engineering";
   const png = join(dir, "image.png");
   const outDir = join(SITE, "assets", "images", "posts");

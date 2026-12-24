@@ -298,3 +298,10 @@ body { background: var(--bg); }
 [data-theme="dark"] .svc-card:hover { box-shadow: 6px 6px 0 #e9dcc0; }
 [data-theme="dark"] .svc-cta { color: #f6ecd2; }
 @media (prefers-reduced-motion: reduce) { .svc-card, .svc-card:hover { transform: none; } }
+
+/* About paragraph + services questions */
+.glance-who { max-width: 62rem; }
+.glance-who h3, .svc-faq h3 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 0.4rem; }
+.glance-who p, .svc-faq p { color: var(--text-2); line-height: 1.65; margin: 0; }
+.glance-who a, .case-more a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+.svc-faq { display: grid; gap: 1.4rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin-top: clamp(1.8rem, 1.2rem + 1.5vw, 2.8rem); }
