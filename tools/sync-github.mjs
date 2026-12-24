@@ -55,7 +55,7 @@ let posts = readFileSync(logPath, "utf8").split(/\r?\n/).filter(Boolean).map((l)
     return [{
       folder, date, url: e.url, slug, isTip, num,
       dirName: isTip ? `${num}-${slug.replace(/^qb\d+-/, "")}` : `${date}-${slug}`,
-      title: isTip ? (meta.title || (meta.topic || slug).replace(/^Quick Byte:\s*/i, "")) : (meta.topic || slug.replace(/-/g, " ")),
+      title: isTip ? (meta.title || (meta.topic || slug).replace(/^Quick Byte:\s*/i, "")) : (meta.topic || slug.replace(/-/g, " ")).replace(/^Promote YouTube video \d+ \(\d+ - (.+)\)$/, "Video: $1"),
       tag: PILLARS[(meta.pillar || "").toLowerCase()] || "Engineering",
       // Since 2026-12-07 posts are links only (the image carries the content): the page is the image + the LinkedIn
       // link, no text; the tag comes from the original caption (post.full.txt). Older posts keep their text.
