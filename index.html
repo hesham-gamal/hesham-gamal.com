@@ -1040,6 +1040,17 @@
         <ul class="slider-track" data-slider-track tabindex="0" aria-label="All LinkedIn posts, scroll horizontally">
             <!-- linkedin-posts:start -->
             <li class="post-card">
+              <a class="post-link" href="https://www.linkedin.com/feed/update/urn:li:share:7544311446570975232/" target="_blank" rel="noopener" aria-label="Quick Byte #23: Graceful shutdown in Node.js — read on LinkedIn (opens in a new tab)">
+                <span class="post-media"><img src="assets/images/posts/qb23-graceful-shutdown.jpg" alt="Card titled &quot;Graceful shutdown in Node.js&quot; (Deploys shouldn't drop requests.) comparing: 1. Catch SIGTERM (the &quot;please stop&quot; signal): Orchestrators like Kubernetes send it before stopping a pod; watch out: Kubernetes waits 30 seconds by default, then kills it; 2. Stop new requests (server.close()): Stop accepting connections; fail the readiness check; watch out: Keep-alive connections can keep it open; 3. Finish and clean up (in-flight work, then resources): Let current requests finish, then close DB pools and queues; watch out: Order matters: don't close the DB first; 4. Exit with a deadline (a hard timeout): Force exit if something hangs; watch out: Without it, one stuck request blocks the deploy. Takeaway: Handle SIGTERM, and every deploy stops looking like an outage." width="540" height="675" loading="lazy" decoding="async" /></span>
+                <span class="post-body">
+                  <span class="post-meta"><span class="post-tag">Node.js</span><time datetime="2026-12-31">Dec 31, 2026</time></span>
+                  <span class="post-title">Quick Byte #23: Graceful shutdown in Node.js</span>
+                  <span class="post-excerpt">Every deploy restarts your Node.js service. Without a graceful shutdown, users see errors each time.</span>
+                  <span class="post-cta">Read on LinkedIn <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+                </span>
+              </a>
+            </li>
+            <li class="post-card">
               <a class="post-link" href="https://www.linkedin.com/feed/update/urn:li:share:7544054724996546560/" target="_blank" rel="noopener" aria-label="Video: REST API Design — read on LinkedIn (opens in a new tab)">
                 <span class="post-media"><img src="assets/images/posts/yt14-rest-api-design.jpg" alt="Notebook page announcing a new YouTube video: REST API Design: 5 Rules for an API Developers Enjoy Using. Shows the video thumbnail and its topics: Name resources, not actions, Methods and status codes, One error format, Paginate every list, Evolve without breaking." width="540" height="675" loading="lazy" decoding="async" /></span>
                 <span class="post-body">
